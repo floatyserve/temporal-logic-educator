@@ -4,6 +4,10 @@
  */
 export interface SymbolCommand {
     symbol: string;
+    /**
+     * Language-neutral name. For connectives and constants it is a key under `editor.symbol`
+     * in the locale files; Greek letter names are shown as they are.
+     */
     name: string;
     group: "connective" | "constant" | "greek";
     /** The first command is the canonical one, shown in hints. */
@@ -54,8 +58,8 @@ export const SYMBOL_COMMANDS: readonly SymbolCommand[] = [
         group: "connective",
         commands: ["\\implies", "\\Rightarrow", "\\to"],
     },
-    { symbol: "⊤", name: "true (verum)", group: "constant", commands: ["\\top", "\\true"] },
-    { symbol: "⊥", name: "false (absurdum)", group: "constant", commands: ["\\bot", "\\false"] },
+    { symbol: "⊤", name: "verum", group: "constant", commands: ["\\top", "\\true"] },
+    { symbol: "⊥", name: "absurdum", group: "constant", commands: ["\\bot", "\\false"] },
     ...GREEK_NAMES.map((name, i): SymbolCommand => ({
         symbol: GREEK_LETTERS[i]!,
         name,

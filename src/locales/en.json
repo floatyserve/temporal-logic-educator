@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "languageName": "English"
+  },
+  "app": {
+    "title": "Temporal Logic Educator"
+  },
+  "header": {
+    "language": "Language",
+    "theme": {
+      "toDark": "Switch to dark theme",
+      "toLight": "Switch to light theme"
+    }
+  },
+  "formula": {
+    "heading": "Formula",
+    "editorLabel": "Formula",
+    "logicLabel": "Logic",
+    "placeholder": "Type a formula",
+    "check": "Check",
+    "status": {
+      "emptyHint": "Type <kbd>\\</kbd> for symbols, for example <code>\\neg</code> → ¬, <code>\\land</code> → ∧, <code>\\implies</code> → ⇒.",
+      "typingCommand": "Pick a symbol from the list, or finish <code>{{command}}</code> and type a space.",
+      "valid": "Valid {{logic}} formula",
+      "checkerMissing": "checking {{logic}} is not available yet",
+      "noModel": "build a model to check it against"
+    },
+    "error": {
+      "incomplete": "The formula is incomplete: something is missing at the end.",
+      "missingParenAtEnd": "A closing parenthesis ')' is missing at the end.",
+      "missingParenBefore": "A closing parenthesis ')' is missing before '{{found}}'.",
+      "emptyParentheses": "The parentheses are empty: put a formula between them.",
+      "unexpectedClosingParen": "This ')' does not belong here, or it has no matching '('.",
+      "missingOperator": "An operator is missing before '{{found}}', for example ∧ or ∨.",
+      "binaryNeedsOperands": "'{{found}}' needs a formula on both sides.",
+      "unexpected": "'{{found}}' cannot be used here.",
+      "ltlQuantifier": "LTL formulas cannot contain the path quantifiers A and E. Switch to CTL or CTL* to use them.",
+      "ctlAfterQuantifier": "In CTL, {{quantifier}} must be followed by X, F, G or (… U …).",
+      "ctlUntil": "In CTL, until must be written as A(φ U ψ) or E(φ U ψ).",
+      "ctlBareTemporal": "In CTL, {{operator}} must come directly after A or E, for example A{{operator}} p.",
+      "ctlParenthesesNeedUntil": "In CTL, parentheses after A or E must contain until: A(φ U ψ) or E(φ U ψ).",
+      "ctlStarBareTemporal": "In CTL*, temporal operators must be inside a path quantifier, for example {{example}}.",
+      "finishCommand": "Type a space after {{command}} to turn it into {{symbol}}.",
+      "emptyCommand": "Type a command name after '\\', for example \\neg.",
+      "unknownCommand": "Unknown command {{command}}. Type \\ to see the list of symbols.",
+      "asciiLookalike": "'{{found}}' is not part of the formula language. Did you mean {{symbol}}? Type {{command}}.",
+      "uppercase": "'{{found}}' is not an operator. Propositions start with a lowercase letter.",
+      "badPropositionStart": "A proposition must start with a lowercase letter.",
+      "unknownCharacter": "'{{found}}' is not part of the formula language."
+    }
+  },
+  "editor": {
+    "section": {
+      "connective": "Connectives",
+      "constant": "Constants",
+      "greek": "Greek letters"
+    },
+    "symbol": {
+      "negation": "negation",
+      "conjunction": "conjunction",
+      "disjunction": "disjunction",
+      "implication": "implication",
+      "verum": "true (verum)",
+      "absurdum": "false (absurdum)"
+    }
+  }
+}

@@ -6,6 +6,13 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Set by ThemeProvider for one frame while the theme changes, so every color flips at once. */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    transition: none !important;
+}
+
 :root {
     color-scheme: light;
 

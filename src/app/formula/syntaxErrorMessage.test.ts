@@ -1,13 +1,27 @@
+import i18next, { type TOptions } from "i18next";
 import { describe, expect, it } from "vitest";
+import en from "../../locales/en.json";
 import { LOGICS, type LogicId } from "../../logics.ts";
 import { describeSyntaxError } from "./syntaxErrorMessage.ts";
+
+// Renders through the real English locale, so these tests also cover en.json's texts.
+const english = i18next.createInstance();
+void english.init({
+    lng: "en",
+    resources: { en: { translation: en } },
+    initAsync: false,
+    interpolation: { escapeValue: false },
+});
 
 function message(logic: LogicId, input: string): string {
     const result = LOGICS[logic].parse(input);
     if (result.success) {
         throw new Error(`"${input}" unexpectedly parsed as ${logic}`);
     }
-    return describeSyntaxError(result.errors[0]!, logic, input);
+    const { key, params } = describeSyntaxError(result.errors[0]!, logic, input);
+    const text = english.t(`formula.error.${key}`, (params ?? {}) as TOptions);
+    expect(text, "every placeholder is filled").not.toMatch(/\{\{/);
+    return text;
 }
 
 describe("describeSyntaxError", () => {

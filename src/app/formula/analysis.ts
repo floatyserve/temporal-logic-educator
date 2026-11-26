@@ -1,13 +1,13 @@
 import { COMMAND_TO_SYMBOL } from "../../editor/symbols.ts";
 import { LOGICS, type LogicId } from "../../logics.ts";
 import type { Formula } from "../../types";
-import { describeSyntaxError } from "./syntaxErrorMessage.ts";
+import { describeSyntaxError, type SyntaxErrorMessage } from "./syntaxErrorMessage.ts";
 
-/** Where and why a formula is invalid, in plain terms independent of any editor library. */
+/** Where and why a formula is invalid, independent of any editor library or language. */
 export interface FormulaProblem {
     from: number;
     to: number;
-    message: string;
+    message: SyntaxErrorMessage;
 }
 
 export type FormulaAnalysis =

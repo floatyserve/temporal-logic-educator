@@ -6,34 +6,56 @@ import {
 } from "@codemirror/autocomplete";
 import type { Extension } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
-import { COMMAND_TO_SYMBOL, MAX_COMMAND_LENGTH, SYMBOL_COMMANDS } from "./symbols.ts";
+import {
+    COMMAND_TO_SYMBOL,
+    MAX_COMMAND_LENGTH,
+    SYMBOL_COMMANDS,
+    type SymbolCommand,
+} from "./symbols.ts";
 
-const SECTIONS = {
-    connective: { name: "Connectives", rank: 0 },
-    constant: { name: "Constants", rank: 1 },
-    greek: { name: "Greek letters", rank: 2 },
-} as const;
+/** Texts shown in the completion list, supplied by the UI so they follow its language. */
+export interface CompletionLabels {
+    section: (group: SymbolCommand["group"]) => string;
+    /** A description shown next to the symbol, or `null` to show the symbol alone. */
+    symbolName: (entry: SymbolCommand) => string | null;
+}
 
-const OPTIONS: Completion[] = SYMBOL_COMMANDS.flatMap((entry) =>
-    entry.commands.map((command): Completion => ({
-        label: command,
-        detail: `${entry.symbol}  ${entry.name}`,
-        apply: entry.symbol,
-        section: SECTIONS[entry.group],
-        // Prefer the canonical command when several aliases match equally well.
-        boost: command === entry.commands[0] ? 1 : 0,
-    })),
-);
+const SECTION_RANK: Record<SymbolCommand["group"], number> = {
+    connective: 0,
+    constant: 1,
+    greek: 2,
+};
+
+function buildOptions(labels: CompletionLabels): Completion[] {
+    return SYMBOL_COMMANDS.flatMap((entry) => {
+        const name = labels.symbolName(entry);
+        const section = { name: labels.section(entry.group), rank: SECTION_RANK[entry.group] };
+        return entry.commands.map((command): Completion => ({
+            label: command,
+            detail: name === null ? entry.symbol : `${entry.symbol}  ${name}`,
+            apply: entry.symbol,
+            section,
+            // Prefer the canonical command when several aliases match equally well.
+            boost: command === entry.commands[0] ? 1 : 0,
+        }));
+    });
+}
 
 /** Characters that end a command and trigger its replacement by the symbol. */
 const TERMINATORS = new Set([" ", "(", ")"]);
 
-function completeCommand(context: CompletionContext): CompletionResult | null {
-    const match = context.matchBefore(/\\[A-Za-z]*/);
-    if (match === null) {
-        return null;
-    }
-    return { from: match.from, options: OPTIONS, validFor: /^\\[A-Za-z]*$/ };
+/**
+ * The options are rebuilt for each opened list, so a language change
+ * shows up the next time the list opens without reconfiguring the editor.
+ */
+function commandCompletion(labels: () => CompletionLabels) {
+    return (context: CompletionContext): CompletionResult | null => {
+        const match = context.matchBefore(/\\[A-Za-z]*/);
+        if (match === null) {
+            return null;
+        }
+        return { from: match.from, options: buildOptions(labels()), validFor: /^\\[A-Za-z]*$/ };
+    };
 }
 
 /**
@@ -62,9 +84,13 @@ const replaceOnTerminator = EditorView.inputHandler.of((view, from, to, text) =>
 });
 
 /** Backslash commands: a completion list opened by "\" and replacement on space or parenthesis. */
-export function backslashCommands(): Extension {
+export function backslashCommands(labels: () => CompletionLabels): Extension {
     return [
-        autocompletion({ override: [completeCommand], icons: false, activateOnTyping: true }),
+        autocompletion({
+            override: [commandCompletion(labels)],
+            icons: false,
+            activateOnTyping: true,
+        }),
         replaceOnTerminator,
     ];
 }

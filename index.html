@@ -5,6 +5,18 @@
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Temporal Logic Educator</title>
+        <script>
+            // Applies the theme before the app loads, so dark mode never flashes white first.
+            try {
+                const stored = localStorage.getItem("tle.theme");
+                const dark = stored
+                    ? stored === "dark"
+                    : matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.classList.toggle("dark", dark);
+            } catch {
+                // Storage blocked: ThemeProvider still applies the system theme on load.
+            }
+        </script>
     </head>
     <body>
         <div id="root"></div>

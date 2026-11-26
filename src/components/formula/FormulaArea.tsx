@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import type { TOptions } from "i18next";
+import { useTranslation } from "react-i18next";
 import { analyzeFormula } from "../../app/formula/analysis.ts";
 import { useSettledValue } from "../../hooks/useSettledValue.ts";
 import { LOGICS, type LogicId } from "../../logics.ts";
@@ -19,17 +21,25 @@ interface FormulaAreaProps {
  * (strict mode: only the selected logic's grammar rule is used).
  */
 export function FormulaArea({ onCheck }: FormulaAreaProps) {
+    const { t } = useTranslation();
+    const { t: tError } = useTranslation(undefined, { keyPrefix: "formula.error" });
     const [logic, setLogic] = useState<LogicId>("ltl");
     const [text, setText] = useState("");
 
     const analysis = useMemo(() => analyzeFormula(logic, text), [logic, text]);
-    const problem = analysis.status === "invalid" ? analysis.problem : null;
+    const problem = useMemo(() => {
+        if (analysis.status !== "invalid") {
+            return null;
+        }
+        const { from, to, message } = analysis.problem;
+        return { from, to, message: tError(message.key, (message.params ?? {}) as TOptions) };
+    }, [analysis, tError]);
 
     const checkBlocker =
         LOGICS[logic].check === null
-            ? `checking ${LOGICS[logic].label} is not available yet`
+            ? t("formula.status.checkerMissing", { logic: LOGICS[logic].label })
             : onCheck === null
-              ? "build a model to check it against"
+              ? t("formula.status.noModel")
               : null;
     const canCheck = analysis.status === "valid" && checkBlocker === null;
 
@@ -53,7 +63,7 @@ export function FormulaArea({ onCheck }: FormulaAreaProps) {
                 id="formula-heading"
                 className="text-sm font-semibold tracking-wide text-muted uppercase"
             >
-                Formula
+                {t("formula.heading")}
             </h2>
             <FormulaBar
                 logic={logic}
@@ -68,7 +78,7 @@ export function FormulaArea({ onCheck }: FormulaAreaProps) {
                 logic={logic}
                 analysis={analysis}
                 checkBlocker={checkBlocker}
-                showErrorMessage={showErrorMessage}
+                errorMessage={showErrorMessage ? (problem?.message ?? null) : null}
             />
         </section>
     );
