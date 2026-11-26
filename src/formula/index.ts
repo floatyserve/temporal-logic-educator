@@ -1,2 +1,2 @@
-export type { FormulaParseResult, FormulaSyntaxError } from "./parse.js";
-export { parseCtl, parseCtlStar, parseLtl } from "./parse.js";
+export type { FormulaParseResult, FormulaSyntaxError } from "./parse.ts";
+export { parseCtl, parseCtlStar, parseLtl } from "./parse.ts";

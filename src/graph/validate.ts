@@ -1,5 +1,5 @@
 import type { Graph } from "../types";
-import type { GraphValidationError } from "./errors.js";
+import type { GraphValidationError } from "./errors.ts";
 
 export function validateGraph(graph: Graph): GraphValidationError[] {
     const errors: GraphValidationError[] = [];

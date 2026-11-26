@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Graph } from "../types";
-import { graphToText, parseGraphText } from "./text.js";
+import { graphToText, parseGraphText } from "./text.ts";
 
 const semaphoreText = `
 variables:

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { parseLtl } from "../formula";
 import type { Formula } from "../types";
 import type { Graph } from "../types";
-import { holdsOnAllInitialStates, satisfyingStates } from "./check.js";
+import { holdsOnAllInitialStates, satisfyingStates } from "./check.ts";
 
 function f(text: string): Formula {
     const result = parseLtl(text);

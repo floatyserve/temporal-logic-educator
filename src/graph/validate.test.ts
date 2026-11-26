@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Graph } from "../types";
-import { validateGraph } from "./validate.js";
+import { validateGraph } from "./validate.ts";
 
 const semaphore: Graph = {
     nodes: [

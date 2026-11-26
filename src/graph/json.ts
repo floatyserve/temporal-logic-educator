@@ -1,6 +1,6 @@
 import type { Edge, Graph, Node, Proposition } from "../types";
-import type { GraphParseResult } from "./errors.js";
-import { validateGraph } from "./validate.js";
+import type { GraphParseResult } from "./errors.ts";
+import { validateGraph } from "./validate.ts";
 
 export function graphToJson(graph: Graph): string {
     return JSON.stringify(graph, null, 2);

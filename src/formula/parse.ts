@@ -6,10 +6,10 @@ import {
     type Recognizer,
     Token,
 } from "antlr4ng";
-import { FormulaLexer } from "../generated/FormulaLexer.js";
-import { FormulaParser } from "../generated/FormulaParser.js";
+import { FormulaLexer } from "../generated/FormulaLexer.ts";
+import { FormulaParser } from "../generated/FormulaParser.ts";
 import type { Formula } from "../types";
-import { FormulaConverter } from "./convert.js";
+import { FormulaConverter } from "./convert.ts";
 
 export interface FormulaSyntaxError {
     /** "lexer": a character that is not part of the language; "parser": a misplaced token */

@@ -8,10 +8,14 @@ const files = await readdir(GENERATED_DIR);
 
 for (const file of files.filter((f) => f.endsWith(".ts"))) {
     const path = join(GENERATED_DIR, file);
-    const source = await readFile(path, "utf8");
+    const original = await readFile(path, "utf8");
 
+    let source = original.replace(/(from "\.\/[^"]+)\.js"/g, '$1.ts"');
     if (!source.startsWith(HEADER)) {
-        await writeFile(path, HEADER + source);
+        source = HEADER + source;
+    }
+    if (source !== original) {
+        await writeFile(path, source);
     }
 }
 

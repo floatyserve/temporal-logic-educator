@@ -1,2 +1,2 @@
-export type * from "./graph.js";
-export type * from "./formula.js";
+export type * from "./graph.ts";
+export type * from "./formula.ts";

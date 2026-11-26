@@ -1,6 +1,6 @@
 import type { Edge, Graph, Node, Proposition } from "../types";
-import type { GraphParseResult, GraphSyntaxError } from "./errors.js";
-import { validateGraph } from "./validate.js";
+import type { GraphParseResult, GraphSyntaxError } from "./errors.ts";
+import { validateGraph } from "./validate.ts";
 
 const SECTION_HEADERS = ["variables", "nodes", "links", "initial"] as const;
 type SectionHeader = (typeof SECTION_HEADERS)[number];

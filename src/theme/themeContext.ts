@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 
 export type Theme = "light" | "dark";
 
+/** The inline script in index.html reads the same key before the app loads; keep both in sync. */
 export const THEME_STORAGE_KEY = "tle.theme";
 
 export interface ThemeContextValue {

@@ -65,7 +65,10 @@ describe("describeSyntaxError", () => {
     });
 
     it("explains that CTL* temporal operators need a path quantifier", () => {
-        expect(message("ctlStar", "G p")).toMatch(/In CTL\*, temporal operators must be inside/);
+        expect(message("ctlStar", "G p")).toBe(
+            "In CTL*, temporal operators must be inside a path quantifier, for example AG p.",
+        );
+        expect(message("ctlStar", "p U q")).toMatch(/for example A\(φ U ψ\)\.$/);
     });
 
     it("spots a missing operator between two formulas", () => {

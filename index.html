@@ -7,15 +7,18 @@
         <title>Temporal Logic Educator</title>
         <script>
             // Applies the theme before the app loads, so dark mode never flashes white first.
+            // The key must match THEME_STORAGE_KEY in src/theme/themeContext.ts.
+            let stored = null;
             try {
-                const stored = localStorage.getItem("tle.theme");
-                const dark = stored
+                stored = localStorage.getItem("tle.theme");
+            } catch {
+                // Storage blocked (privacy settings): fall back to the system theme.
+            }
+            const dark =
+                stored === "light" || stored === "dark"
                     ? stored === "dark"
                     : matchMedia("(prefers-color-scheme: dark)").matches;
-                document.documentElement.classList.toggle("dark", dark);
-            } catch {
-                // Storage blocked: ThemeProvider still applies the system theme on load.
-            }
+            document.documentElement.classList.toggle("dark", dark);
         </script>
     </head>
     <body>

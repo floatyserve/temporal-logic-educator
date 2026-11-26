@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Graph } from "../types";
-import { graphToJson, parseGraphJson } from "./json.js";
+import { graphToJson, parseGraphJson } from "./json.ts";
 
 const semaphore: Graph = {
     nodes: [

@@ -1,5 +1,5 @@
-import type * as Ctx from "../generated/FormulaParser.js";
-import { FormulaVisitor } from "../generated/FormulaVisitor.js";
+import type * as Ctx from "../generated/FormulaParser.ts";
+import { FormulaVisitor } from "../generated/FormulaVisitor.ts";
 import type { Formula } from "../types";
 
 export class FormulaConverter extends FormulaVisitor<Formula> {

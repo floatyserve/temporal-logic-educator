@@ -4,7 +4,7 @@
 import * as antlr from "antlr4ng";
 import { Token } from "antlr4ng";
 
-import { FormulaVisitor } from "./FormulaVisitor.js";
+import { FormulaVisitor } from "./FormulaVisitor.ts";
 
 // for running tests with parameters, TODO: discuss strategy for typed parameters in CI
 // eslint-disable-next-line no-unused-vars

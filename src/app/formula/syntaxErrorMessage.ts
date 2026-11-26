@@ -65,7 +65,7 @@ export function describeSyntaxError(
         }
     }
     if (logic === "ctlStar" && ["X", "F", "G", "U"].includes(found)) {
-        const example = found === "U" ? "A(p U q)" : `A ${found} p`;
+        const example = found === "U" ? "A(φ U ψ)" : `A${found} p`;
         return { key: "ctlStarBareTemporal", params: { example } };
     }
 

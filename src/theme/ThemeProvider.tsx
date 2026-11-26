@@ -33,6 +33,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return () => query.removeEventListener("change", update);
     }, []);
 
+    // Layout effect: the class must change before the browser paints the next frame.
     // Transitions are suspended for that frame, or elements with hover/focus transitions
     // would fade into the new colors while the rest of the page switches at once.
     useLayoutEffect(() => {

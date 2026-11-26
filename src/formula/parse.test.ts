@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCtl, parseCtlStar, parseLtl } from "./parse.js";
+import { parseCtl, parseCtlStar, parseLtl } from "./parse.ts";
 
 describe("parseLtl", () => {
     it("parses an atom", () => {
