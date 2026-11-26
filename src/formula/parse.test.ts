@@ -135,3 +135,52 @@ describe("parseCtlStar", () => {
         });
     });
 });
+
+describe("syntax errors", () => {
+    function firstError(result: ReturnType<typeof parseLtl>) {
+        if (result.success) {
+            throw new Error("expected a syntax error");
+        }
+        return result.errors[0]!;
+    }
+
+    it("reports an unknown character as a lexer error with its offset", () => {
+        expect(firstError(parseLtl("p & q"))).toMatchObject({
+            source: "lexer",
+            offset: 2,
+            found: "&",
+        });
+    });
+
+    it("reports a misplaced token as a parser error", () => {
+        expect(firstError(parseLtl("p q"))).toMatchObject({
+            source: "parser",
+            offset: 2,
+            found: "q",
+        });
+    });
+
+    it("reports a premature end of input with found = null", () => {
+        expect(firstError(parseLtl("p ∧"))).toMatchObject({ source: "parser", found: null });
+    });
+
+    it("converts code-point columns into UTF-16 offsets", () => {
+        // The emoji is one code point for ANTLR but two UTF-16 units in the string.
+        expect(firstError(parseLtl("p 😀 &"))).toMatchObject({ column: 2, offset: 2, found: "😀" });
+        const errors = parseLtl("p 😀 &");
+        expect(!errors.success && errors.errors[1]).toMatchObject({
+            column: 4,
+            offset: 5,
+            found: "&",
+        });
+    });
+
+    it("lists errors in input order", () => {
+        const result = parseLtl("p ∧ ∧ q &");
+        expect(result.success).toBe(false);
+        if (!result.success) {
+            const offsets = result.errors.map((e) => e.offset);
+            expect(offsets).toEqual(offsets.toSorted((a, b) => a - b));
+        }
+    });
+});

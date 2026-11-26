@@ -1,0 +1,65 @@
+/*
+ * Design tokens: every color in the app is one of these variables. Tailwind utilities,
+ * CodeMirror themes and (later) the D3 graph all read them, so switching the `dark` class on
+ * <html> recolors everything at once.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    color-scheme: light;
+
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --fg: #0f172a;
+    --muted: #64748b;
+    --border: #d4d9e1;
+    --accent: #4f46e5;
+    --accent-fg: #ffffff;
+    --ok: #15803d;
+    --error: #dc2626;
+
+    --syntax-temporal: #7c3aed;
+    --syntax-quantifier: #c2410c;
+    --syntax-connective: #0369a1;
+    --syntax-constant: #a16207;
+    --syntax-prop: #0f172a;
+    --syntax-paren: #64748b;
+    --syntax-command: #94a3b8;
+    --syntax-invalid: #dc2626;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --bg: #0d1117;
+    --surface: #161b22;
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --border: #30363d;
+    --accent: #818cf8;
+    --accent-fg: #0d1117;
+    --ok: #4ade80;
+    --error: #f87171;
+
+    --syntax-temporal: #c4b5fd;
+    --syntax-quantifier: #fdba74;
+    --syntax-connective: #7dd3fc;
+    --syntax-constant: #fde68a;
+    --syntax-prop: #e6edf3;
+    --syntax-paren: #8b949e;
+    --syntax-command: #6e7681;
+    --syntax-invalid: #f87171;
+}
+
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-fg: var(--fg);
+    --color-muted: var(--muted);
+    --color-border: var(--border);
+    --color-accent: var(--accent);
+    --color-accent-fg: var(--accent-fg);
+    --color-ok: var(--ok);
+    --color-error: var(--error);
+}
