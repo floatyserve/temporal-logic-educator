@@ -1,10 +1,33 @@
 import type { Graph } from "../types";
 
+/**
+ * A problem with the input's form. `code` says what went wrong and `params` hold the
+ * offending text; turning that into a sentence is left to the UI, so it can be translated.
+ */
 export interface GraphSyntaxError {
     kind: "syntax";
+    code: GraphSyntaxCode;
+    /** 1-based line in the text format; absent for JSON input. */
     line?: number;
-    message: string;
+    params?: Record<string, string>;
 }
+
+export type GraphSyntaxCode =
+    /** A line appears before any `variables:`, `nodes:`, `links:` or `initial:` header. */
+    | "missing-section"
+    /** A node line is not `<id> | <values>`. */
+    | "bad-node-line"
+    /** A node line has a different number of values than there are variables. */
+    | "value-count"
+    /** A node value is neither `true` nor `false`. */
+    | "not-boolean"
+    /** A link line is not `<from> -> <to>`. */
+    | "bad-link"
+    /** An id is not an integer. */
+    | "not-integer"
+    | "invalid-json"
+    /** Valid JSON that does not have the shape of a `Graph`. */
+    | "not-graph-shape";
 
 export type GraphValidationError =
     | { kind: "no-nodes" }
@@ -21,30 +44,3 @@ export type GraphIssue = GraphSyntaxError | GraphValidationError;
 
 export type GraphParseResult =
     { success: true; graph: Graph } | { success: false; errors: GraphIssue[] };
-
-export function describeGraphIssue(issue: GraphIssue): string {
-    switch (issue.kind) {
-        case "syntax":
-            return issue.line !== undefined
-                ? `line ${issue.line}: ${issue.message}`
-                : issue.message;
-        case "no-nodes":
-            return "the model has no states";
-        case "duplicate-node-id":
-            return `node id ${issue.id} is used by more than one node`;
-        case "duplicate-edge-id":
-            return `edge id ${issue.id} is used by more than one edge`;
-        case "unknown-edge-endpoint":
-            return `edge ${issue.edgeId} references node ${issue.referencedId}, which does not exist`;
-        case "unknown-initial-state":
-            return `initial state ${issue.referencedId} does not exist`;
-        case "no-initial-states":
-            return "the model has no initial states";
-        case "duplicate-proposition-name":
-            return `node ${issue.nodeId} declares proposition "${issue.name}" more than once`;
-        case "inconsistent-propositions":
-            return `node ${issue.nodeId} has propositions [${issue.actual.join(", ")}], expected [${issue.expected.join(", ")}]`;
-        case "not-total":
-            return `node ${issue.nodeId} has no outgoing transition, which violates the Kripke model's totality requirement`;
-    }
-}

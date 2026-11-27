@@ -1,26 +1,26 @@
-import { useMemo, useState } from "react";
 import type { TOptions } from "i18next";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { runCheck } from "../../app/check.ts";
 import { analyzeFormula } from "../../app/formula/analysis.ts";
+import { ERROR_MESSAGE_DELAY_MS } from "../../app/timing.ts";
 import { useSettledValue } from "../../hooks/useSettledValue.ts";
 import { LOGICS, type LogicId } from "../../logics.ts";
-import type { Formula } from "../../types";
+import type { Graph } from "../../types";
 import { FormulaBar } from "./FormulaBar.tsx";
 import { FormulaStatus } from "./FormulaStatus.tsx";
-
-/** How long the text must stay unchanged before a syntax error message is shown. */
-const ERROR_MESSAGE_DELAY_MS = 500;
+import { ResultPanel, type ShownResult } from "./ResultPanel.tsx";
 
 interface FormulaAreaProps {
-    /** Runs the check; `null` while there is no model to check against. */
-    onCheck: ((logic: LogicId, formula: Formula) => void) | null;
+    /** The model to check against, or `null` while it has problems. */
+    graph: Graph | null;
 }
 
 /**
- * The formula side of the screen. Holds the logic and the text, and parses on every change
- * (strict mode: only the selected logic's grammar rule is used).
+ * The formula side of the screen. Holds the logic and the text, parses on every change
+ * (strict mode: only the selected logic's grammar rule is used), and shows the result of Check.
  */
-export function FormulaArea({ onCheck }: FormulaAreaProps) {
+export function FormulaArea({ graph }: FormulaAreaProps) {
     const { t } = useTranslation();
     const { t: tError } = useTranslation(undefined, { keyPrefix: "formula.error" });
     const [logic, setLogic] = useState<LogicId>("ltl");
@@ -38,8 +38,8 @@ export function FormulaArea({ onCheck }: FormulaAreaProps) {
     const checkBlocker =
         LOGICS[logic].check === null
             ? t("formula.status.checkerMissing", { logic: LOGICS[logic].label })
-            : onCheck === null
-              ? t("formula.status.noModel")
+            : graph === null
+              ? t("formula.status.modelInvalid")
               : null;
     const canCheck = analysis.status === "valid" && checkBlocker === null;
 
@@ -50,36 +50,51 @@ export function FormulaArea({ onCheck }: FormulaAreaProps) {
     const [submittedText, setSubmittedText] = useState<string | null>(null);
     const showErrorMessage = textSettled || submittedText === text;
 
+    // A result is shown only while the model, logic and text it was computed from are still
+    // the current ones, so it disappears on any change without having to be cleared.
+    const [result, setResult] = useState<ShownResult | null>(null);
+    const currentResult =
+        result !== null && result.graph === graph && result.logic === logic && result.text === text
+            ? result
+            : null;
+
     const check = () => {
         setSubmittedText(text);
-        if (canCheck && analysis.status === "valid") {
-            onCheck?.(logic, analysis.formula);
+        if (!canCheck || analysis.status !== "valid" || graph === null) {
+            return;
+        }
+        const outcome = runCheck(logic, graph, analysis.formula);
+        if (outcome !== null) {
+            setResult({ graph, logic, text, outcome });
         }
     };
 
     return (
-        <section aria-labelledby="formula-heading" className="flex flex-col gap-2">
-            <h2
-                id="formula-heading"
-                className="text-sm font-semibold tracking-wide text-muted uppercase"
-            >
-                {t("formula.heading")}
-            </h2>
-            <FormulaBar
-                logic={logic}
-                onLogicChange={setLogic}
-                text={text}
-                onTextChange={setText}
-                problem={problem}
-                canCheck={canCheck}
-                onCheck={check}
-            />
-            <FormulaStatus
-                logic={logic}
-                analysis={analysis}
-                checkBlocker={checkBlocker}
-                errorMessage={showErrorMessage ? (problem?.message ?? null) : null}
-            />
-        </section>
+        <div className="flex min-w-0 flex-col gap-6">
+            <section aria-labelledby="formula-heading" className="flex flex-col gap-2">
+                <h2
+                    id="formula-heading"
+                    className="text-sm font-semibold tracking-wide text-muted uppercase"
+                >
+                    {t("formula.heading")}
+                </h2>
+                <FormulaBar
+                    logic={logic}
+                    onLogicChange={setLogic}
+                    text={text}
+                    onTextChange={setText}
+                    problem={problem}
+                    canCheck={canCheck}
+                    onCheck={check}
+                />
+                <FormulaStatus
+                    logic={logic}
+                    analysis={analysis}
+                    checkBlocker={checkBlocker}
+                    errorMessage={showErrorMessage ? (problem?.message ?? null) : null}
+                />
+            </section>
+            <ResultPanel result={currentResult} />
+        </div>
     );
 }

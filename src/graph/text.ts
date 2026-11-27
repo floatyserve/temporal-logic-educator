@@ -106,11 +106,7 @@ function splitIntoSections(
         }
 
         if (current === null) {
-            errors.push({
-                kind: "syntax",
-                line,
-                message: `expected a section header (${SECTION_HEADERS.map((h) => `${h}:`).join(", ")}), found "${text}"`,
-            });
+            errors.push({ kind: "syntax", code: "missing-section", line, params: { found: text } });
             return;
         }
 
@@ -133,8 +129,9 @@ function parseNodeLine(
     if (parts.length !== 2) {
         errors.push({
             kind: "syntax",
+            code: "bad-node-line",
             line: entry.line,
-            message: `expected "<id> | <comma-separated booleans>", found "${entry.text}"`,
+            params: { found: entry.text },
         });
         return null;
     }
@@ -149,7 +146,8 @@ function parseNodeLine(
         errors.push({
             kind: "syntax",
             line: entry.line,
-            message: `expected ${variableNames.length} value(s), one per declared variable, found ${rawValues.length}`,
+            code: "value-count",
+            params: { expected: String(variableNames.length), found: String(rawValues.length) },
         });
         return null;
     }
@@ -161,7 +159,8 @@ function parseNodeLine(
             errors.push({
                 kind: "syntax",
                 line: entry.line,
-                message: `expected "true" or "false", found "${raw}"`,
+                code: "not-boolean",
+                params: { found: raw },
             });
             return null;
         }
@@ -181,7 +180,8 @@ function parseLinkLine(
         errors.push({
             kind: "syntax",
             line: entry.line,
-            message: `expected "<from> -> <to>", found "${entry.text}"`,
+            code: "bad-link",
+            params: { found: entry.text },
         });
         return null;
     }
@@ -193,7 +193,7 @@ function parseLinkLine(
 
 function parseInteger(raw: string, line: number, errors: GraphSyntaxError[]): number | null {
     if (!/^-?\d+$/.test(raw)) {
-        errors.push({ kind: "syntax", line, message: `expected an integer, found "${raw}"` });
+        errors.push({ kind: "syntax", code: "not-integer", line, params: { found: raw } });
         return null;
     }
     return Number.parseInt(raw, 10);

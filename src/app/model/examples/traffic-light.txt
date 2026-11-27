@@ -1,0 +1,17 @@
+variables:
+red, yellow, green
+
+nodes:
+0 | true, false, false
+1 | true, true, false
+2 | false, false, true
+3 | false, true, false
+
+links:
+0 -> 1
+1 -> 2
+2 -> 3
+3 -> 0
+
+initial:
+0

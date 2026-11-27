@@ -2,15 +2,12 @@ import { COMMAND_TO_SYMBOL, SYMBOL_TO_COMMAND } from "../../editor/symbols.ts";
 import type { FormulaSyntaxError } from "../../formula";
 import type { Translation } from "../../i18n/resources.ts";
 import type { LogicId } from "../../logics.ts";
+import type { Message } from "../message.ts";
 
 /** A key under `formula.error` in the locale files. */
 export type SyntaxErrorKey = keyof Translation["formula"]["error"];
 
-/** A message to translate: its key plus the values interpolated into it. */
-export interface SyntaxErrorMessage {
-    key: SyntaxErrorKey;
-    params?: Record<string, string>;
-}
+export type SyntaxErrorMessage = Message<SyntaxErrorKey>;
 
 /** ASCII characters users commonly type for a symbol of the language. */
 const ASCII_LOOKALIKES: Readonly<Record<string, string>> = {

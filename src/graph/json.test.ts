@@ -21,13 +21,18 @@ describe("graphToJson / parseGraphJson", () => {
     });
 
     it("rejects malformed JSON", () => {
-        const result = parseGraphJson("{ not json");
-        expect(result.success).toBe(false);
+        expect(parseGraphJson("{ not json")).toEqual({
+            success: false,
+            errors: [{ kind: "syntax", code: "invalid-json" }],
+        });
     });
 
     it("rejects JSON that doesn't match the Graph shape", () => {
         const result = parseGraphJson(JSON.stringify({ nodes: "oops", edges: [], initial: [] }));
-        expect(result.success).toBe(false);
+        expect(result).toEqual({
+            success: false,
+            errors: [{ kind: "syntax", code: "not-graph-shape" }],
+        });
     });
 
     it("runs the shared semantic validation on the parsed graph", () => {

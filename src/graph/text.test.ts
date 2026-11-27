@@ -72,7 +72,12 @@ initial:
         const result = parseGraphText(input);
         expect(result.success).toBe(false);
         if (!result.success) {
-            expect(result.errors[0]).toMatchObject({ kind: "syntax", line: 6 });
+            expect(result.errors[0]).toEqual({
+                kind: "syntax",
+                code: "value-count",
+                line: 6,
+                params: { expected: "1", found: "2" },
+            });
         }
     });
 
@@ -80,7 +85,30 @@ initial:
         const result = parseGraphText("0 -> 1\nvariables:\n");
         expect(result.success).toBe(false);
         if (!result.success) {
-            expect(result.errors[0]).toMatchObject({ kind: "syntax", line: 1 });
+            expect(result.errors[0]).toEqual({
+                kind: "syntax",
+                code: "missing-section",
+                line: 1,
+                params: { found: "0 -> 1" },
+            });
+        }
+    });
+
+    it.each([
+        ["a node line without '|'", "nodes:\n0 true", "bad-node-line", { found: "0 true" }],
+        [
+            "a value that is not a boolean",
+            "variables:\np\nnodes:\n0 | yes",
+            "not-boolean",
+            { found: "yes" },
+        ],
+        ["a link without '->'", "links:\n0 1", "bad-link", { found: "0 1" }],
+        ["an id that is not an integer", "nodes:\na |", "not-integer", { found: "a" }],
+    ])("reports %s with its code", (_, input, code, params) => {
+        const result = parseGraphText(input);
+        expect(result.success).toBe(false);
+        if (!result.success) {
+            expect(result.errors[0]).toMatchObject({ kind: "syntax", code, params });
         }
     });
 

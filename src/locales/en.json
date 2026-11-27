@@ -23,7 +23,7 @@
       "typingCommand": "Pick a symbol from the list, or finish <code>{{command}}</code> and type a space.",
       "valid": "Valid {{logic}} formula",
       "checkerMissing": "checking {{logic}} is not available yet",
-      "noModel": "build a model to check it against"
+      "modelInvalid": "fix the model to check it"
     },
     "error": {
       "incomplete": "The formula is incomplete: something is missing at the end.",
@@ -48,6 +48,51 @@
       "badPropositionStart": "A proposition must start with a lowercase letter.",
       "unknownCharacter": "'{{found}}' is not part of the formula language."
     }
+  },
+  "model": {
+    "heading": "Model",
+    "editorLabel": "Model in text form",
+    "mode": {
+      "label": "Model editor",
+      "graph": "Graph",
+      "text": "Text",
+      "graphComingSoon": "The graph editor is coming soon"
+    },
+    "status": {
+      "valid": "Valid model: {{states}} states, {{transitions}} transitions"
+    },
+    "line": "Line {{line}}",
+    "issue": {
+      "missingSection": "'{{found}}' is outside any section. Start a section with variables:, nodes:, links: or initial:.",
+      "badNodeLine": "A state is written as 'id | values', for example '0 | true, false'. Found '{{found}}'.",
+      "valueCount": "Each state needs one value per variable ({{expected}}), but this one has {{found}}.",
+      "notBoolean": "Values must be true or false, found '{{found}}'.",
+      "badLink": "A transition is written as 'from -> to', for example '0 -> 1'. Found '{{found}}'.",
+      "notInteger": "State numbers must be whole numbers, found '{{found}}'.",
+      "invalidJson": "The file is not valid JSON.",
+      "notGraphShape": "The JSON does not describe a model.",
+      "noNodes": "The model has no states. Add them under nodes:.",
+      "duplicateNodeId": "State {{state}} is defined more than once.",
+      "duplicateEdgeId": "Transition number {{id}} is used more than once.",
+      "unknownEdgeEndpoint": "A transition uses state {{state}}, which is not defined under nodes:.",
+      "unknownInitialState": "Initial state {{state}} is not defined under nodes:.",
+      "noInitialStates": "The model has no initial state. List at least one under initial:.",
+      "duplicatePropositionName": "State {{state}} sets variable {{name}} more than once.",
+      "inconsistentPropositions": "State {{state}} has the variables {{actual}}, but the model declares {{expected}}.",
+      "notTotal": "State {{state}} has no outgoing transition. Every state needs at least one, for example a loop to itself."
+    }
+  },
+  "result": {
+    "heading": "Result",
+    "hint": "Press Check to evaluate the formula on the model.",
+    "holds": "Holds",
+    "fails": "Does not hold",
+    "holdsExplained": "Every initial state satisfies the formula.",
+    "failsExplained": "At least one initial state does not satisfy the formula.",
+    "states": "States",
+    "initial": "initial",
+    "stateHolds": "satisfies",
+    "stateFails": "does not satisfy"
   },
   "editor": {
     "section": {

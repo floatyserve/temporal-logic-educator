@@ -10,15 +10,15 @@ export function parseGraphJson(input: string): GraphParseResult {
     let data: unknown;
     try {
         data = JSON.parse(input);
-    } catch (error) {
-        return { success: false, errors: [{ kind: "syntax", message: (error as Error).message }] };
+    } catch {
+        return { success: false, errors: [{ kind: "syntax", code: "invalid-json" }] };
     }
 
     const graph = toGraph(data);
     if (graph === null) {
         return {
             success: false,
-            errors: [{ kind: "syntax", message: "input does not match the Graph shape" }],
+            errors: [{ kind: "syntax", code: "not-graph-shape" }],
         };
     }
 
