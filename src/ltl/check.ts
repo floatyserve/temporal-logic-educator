@@ -1,7 +1,7 @@
+import { stronglyConnectedComponents } from "../algorithms";
 import type { Formula, Graph, Node } from "../types";
 import { type Automaton, type AutomatonNode, buildAutomaton } from "./automaton.ts";
 import { formulaKey } from "./key.ts";
-import { stronglyConnectedComponents } from "./scc.ts";
 
 /*
  * The other two steps of automata-theoretic LTL model checking (automaton.ts builds

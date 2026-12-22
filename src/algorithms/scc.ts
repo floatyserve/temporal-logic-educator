@@ -1,8 +1,8 @@
 /**
  * Tarjan's algorithm: splits a graph into its strongly connected components (the
  * maximal groups of nodes that can all reach each other). Generic and formula-agnostic
- * -- check.ts uses this on the product graph to find candidate accepting cycles, but
- * nothing here knows that's what it's for.
+ * -- the LTL checker uses this on the product graph to find candidate accepting cycles,
+ * but nothing here knows that's what it's for.
  *
  * @param nodes - Every node of the graph.
  * @param successors - Returns the nodes reachable from a node in one step.
