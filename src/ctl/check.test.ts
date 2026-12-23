@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { formulaKey, parseCtl, parseLtl } from "../formula";
 import { satisfyingStates as ltlSatisfyingStates } from "../ltl";
 import type { Formula, Graph } from "../types";
+import { edges, microwave, node, randomModels, sorted } from "../testing/models.ts";
 import { labelStates, satisfyingStates } from "./check.ts";
 import { toExistentialForm } from "./rewrite.ts";
 
@@ -21,24 +22,8 @@ function ltl(text: string): Formula {
     return result.formula;
 }
 
-function node(id: number, values: Record<string, boolean>) {
-    return {
-        id,
-        label: `s${id}`,
-        propositions: Object.entries(values).map(([name, value]) => ({ name, value })),
-    };
-}
-
-function edges(pairs: [number, number][]) {
-    return pairs.map(([from, to], id) => ({ id, from, to }));
-}
-
-function sorted(states: Set<number>): number[] {
-    return [...states].sort((a, b) => a - b);
-}
-
 /**
- * The branching model from the thesis's CTL semantics section. Ids 1..3 stand for s1..s3.
+ * A small branching model on which AG p and EG p differ. Ids 1..3 stand for s1..s3.
  * R = {(s1,s2),(s2,s3),(s1,s3),(s3,s3)}, L(s1)={p}, L(s2)={q}, L(s3)={p,q}.
  */
 const branching: Graph = {
@@ -56,38 +41,7 @@ const branching: Graph = {
     initial: [1],
 };
 
-/**
- * The microwave oven of Clarke, Grumberg and Peled, as in the thesis's CTL example.
- * Ids 1..7 stand for s1..s7; propositions are lowercase because the grammar requires it.
- */
-const microwave: Graph = {
-    nodes: [
-        node(1, { start: false, close: false, heat: false, error: false }),
-        node(2, { start: true, close: false, heat: false, error: true }),
-        node(3, { start: false, close: true, heat: false, error: false }),
-        node(4, { start: false, close: true, heat: true, error: false }),
-        node(5, { start: true, close: true, heat: false, error: true }),
-        node(6, { start: true, close: true, heat: false, error: false }),
-        node(7, { start: true, close: true, heat: true, error: false }),
-    ],
-    edges: edges([
-        [1, 2],
-        [1, 3],
-        [2, 5],
-        [3, 1],
-        [3, 6],
-        [4, 1],
-        [4, 3],
-        [4, 4],
-        [5, 2],
-        [5, 3],
-        [6, 7],
-        [7, 4],
-    ]),
-    initial: [1],
-};
-
-describe("satisfyingStates against the thesis's CTL semantics example", () => {
+describe("satisfyingStates on a branching model where A and E differ", () => {
     it.each([
         ["AG p", [3]],
         ["EG p", [1, 3]],
@@ -99,7 +53,7 @@ describe("satisfyingStates against the thesis's CTL semantics example", () => {
     });
 });
 
-describe("labelStates against the thesis's microwave example", () => {
+describe("labelStates on the microwave oven example of Clarke, Grumberg and Peled", () => {
     const labelling = labelStates(microwave, f("AG(start ⇒ AF heat)"));
 
     /** Sat(ψ) as recorded in the labelling, found by structure. */
@@ -118,7 +72,7 @@ describe("labelStates against the thesis's microwave example", () => {
         ["heat", [4, 7]],
         ["¬heat", [1, 2, 3, 5, 6]],
         ["EG ¬heat", [1, 2, 3, 5]],
-    ])("labels %s on %o, as in the thesis's table", (subformula, expected) => {
+    ])("labels %s on %o", (subformula, expected) => {
         expect(labelOf(subformula)).toEqual(expected);
     });
 
@@ -126,7 +80,7 @@ describe("labelStates against the thesis's microwave example", () => {
         expect(sorted([...labelling.values()].at(-1)!)).toEqual([]);
     });
 
-    it("finds E(⊤ U (start ∧ EG ¬heat)) in every state, as in the thesis's table", () => {
+    it("finds E(⊤ U (start ∧ EG ¬heat)) in every state", () => {
         const sat = satisfyingStates(microwave, f("E(⊤ U (start ∧ EG ¬heat))"));
         expect(sorted(sat)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     });
@@ -172,37 +126,7 @@ describe("satisfyingStates separates CTL from LTL", () => {
     });
 });
 
-/** A small deterministic pseudo-random generator (mulberry32), so failures are reproducible. */
-function random(seed: number): () => number {
-    let state = seed;
-    return () => {
-        state = (state + 0x6d2b79f5) | 0;
-        let t = Math.imul(state ^ (state >>> 15), 1 | state);
-        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-}
-
-/** A random total model with 1–6 states over the propositions p and q. */
-function randomModel(next: () => number): Graph {
-    const size = 1 + Math.floor(next() * 6);
-    const nodes = Array.from({ length: size }, (_, id) =>
-        node(id, { p: next() < 0.5, q: next() < 0.5 }),
-    );
-    const pairs: [number, number][] = [];
-    for (let from = 0; from < size; from++) {
-        const targets = nodes.map((n) => n.id).filter(() => next() < 0.35);
-        if (targets.length === 0) {
-            targets.push(Math.floor(next() * size));
-        }
-        for (const to of targets) {
-            pairs.push([from, to]);
-        }
-    }
-    return { nodes, edges: edges(pairs), initial: [0] };
-}
-
-const randomModels = Array.from({ length: 200 }, (_, i) => randomModel(random(i + 1)));
+const models = randomModels(200);
 
 describe("satisfyingStates agrees with the LTL checker on 200 random models", () => {
     // For these formulas, A in CTL means "on all paths", exactly as the LTL checker reads them.
@@ -216,7 +140,7 @@ describe("satisfyingStates agrees with the LTL checker on 200 random models", ()
         ["AG (p ⇒ AF q)", "G (p ⇒ F q)"],
         ["AG AF p", "G F p"],
     ])("%s has the same satisfying set as LTL %s", (ctlText, ltlText) => {
-        for (const model of randomModels) {
+        for (const model of models) {
             expect(satisfyingStates(model, f(ctlText))).toEqual(
                 ltlSatisfyingStates(model, ltl(ltlText)),
             );
@@ -230,7 +154,7 @@ describe("satisfyingStates agrees with the LTL checker on 200 random models", ()
         ["EG (p ∨ q)", "G (p ∨ q)"],
         ["E(p U q)", "p U q"],
     ])("%s is the complement of LTL ¬(%s)", (ctlText, ltlText) => {
-        for (const model of randomModels) {
+        for (const model of models) {
             const allPathsFail = ltlSatisfyingStates(model, ltl(`¬(${ltlText})`));
             const expected = new Set(
                 model.nodes.map((n) => n.id).filter((id) => !allPathsFail.has(id)),

@@ -11,7 +11,7 @@ function f(text: string): Formula {
     return result.formula;
 }
 
-describe("toExistentialForm applies the thesis's equivalences", () => {
+describe("toExistentialForm applies the standard CTL equivalences", () => {
     it.each([
         ["AX p", "¬EX ¬p"],
         ["EF p", "E(⊤ U p)"],

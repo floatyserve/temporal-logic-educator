@@ -1,4 +1,4 @@
-import { formulaKey } from "../formula";
+import { formulaKey, negate } from "../formula";
 import type { Formula } from "../types";
 
 /**
@@ -100,16 +100,6 @@ function addNext(w: Working, formula: Formula): void {
 }
 
 /**
- * Adds or removes one negation: φ ↦ ¬φ and ¬φ ↦ φ.
- *
- * @param formula - The formula to complement.
- * @returns `formula.arg` if `formula` is a negation, otherwise `¬formula`.
- */
-function complementFormula(formula: Formula): Formula {
-    return formula.kind === "not" ? formula.arg : { kind: "not", arg: formula };
-}
-
-/**
  * Builds the generalized Büchi automaton of an LTL formula with the tableau construction.
  *
  * @param formula - An LTL formula, without the path quantifiers E and A.
@@ -194,7 +184,7 @@ export function buildAutomaton(formula: Formula): Automaton {
                 return [];
 
             case "atom": {
-                if (w.oldKeys.has(formulaKey(complementFormula(current)))) {
+                if (w.oldKeys.has(formulaKey(negate(current)))) {
                     return [];
                 }
                 addOld(w, current);

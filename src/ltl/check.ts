@@ -231,9 +231,6 @@ function statesReaching(targets: Set<ProductId>, product: Product): Set<ProductI
 /**
  * Returns every Kripke node where `formula` holds on *all* infinite paths -- the full
  * Sat(formula) set, not just a yes/no for the model's own designated initial states.
- * The thesis's CTL* algorithm needs exactly this shape when it uses this as a
- * subroutine for Eψ/Aψ, so it's built that way from the start rather than narrowed to
- * graph.initial.
  *
  * A Kripke node violates `formula` when a start pair (initial automaton node, that node)
  * can reach an accepting cycle of the product with the automaton for ¬formula.
@@ -256,8 +253,8 @@ export function satisfyingStates(graph: Graph, formula: Formula): Set<Node["id"]
 }
 
 /**
- * The top-level "does the model satisfy this property" yes/no, matching the thesis's
- * convention that a model is correct iff the formula holds at every designated initial
+ * The top-level "does the model satisfy this property" yes/no,
+ * a model is correct iff the formula holds at every designated initial
  * state (S0), not necessarily at every state in the model.
  *
  * @param graph - The Kripke model; it must be total.

@@ -47,7 +47,12 @@ describe("runCheck on the traffic light example", () => {
         expect(check(formula, "ctl")?.holds).toBe(holds);
     });
 
-    it("returns null for a logic without a checker", () => {
-        expect(check("A G p", "ctlStar")).toBeNull();
+    it.each([
+        ["A G F green", true],
+        ["A G (red ∧ ¬yellow ⇒ X (red ∧ yellow))", true],
+        ["E F G red", false],
+        ["A G (red ⇒ green ∨ E X (red ∧ yellow))", false],
+    ])("CTL* %s holds: %s", (formula, holds) => {
+        expect(check(formula, "ctlStar")?.holds).toBe(holds);
     });
 });

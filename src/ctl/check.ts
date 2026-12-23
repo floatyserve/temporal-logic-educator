@@ -1,9 +1,9 @@
 import { stronglyConnectedComponents } from "../algorithms";
-import type { Formula, Graph, Node } from "../types";
+import type { Formula, Graph, Labelling, Node } from "../types";
 import { toExistentialForm } from "./rewrite.ts";
 
 /*
- * The CTL state-labelling algorithm (thesis, "Algoritmus pre CTL"). After rewrite.ts has
+ * The CTL state-labelling algorithm. After rewrite.ts has
  * reduced the formula to EX, EU and EG, it walks the syntax tree bottom-up and computes, for
  * every subformula, the set of states labelled with it:
  *
@@ -17,9 +17,6 @@ import { toExistentialForm } from "./rewrite.ts";
  * Every step is linear in the size of the model, and each subformula is labelled once, so the
  * whole check is linear in |φ| · (|S| + |R|).
  */
-
-/** Sat(ψ) for every subformula ψ, in the order they were labelled: leaves first, the whole formula last. */
-export type Labelling = Map<Formula, Set<Node["id"]>>;
 
 /**
  * The model's transitions in both directions, built once per check.
@@ -137,7 +134,7 @@ function existsGlobally(sat: Set<Node["id"]>, transitions: Transitions): Set<Nod
 }
 
 /**
- * Labels every state with every subformula it satisfies, bottom-up, as in the thesis's labelling
+ * Labels every state with every subformula it satisfies, bottom-up, as in a labelling
  * table. The formula is first rewritten to EX, EU and EG (rewrite.ts), so the keys are subformulas
  * of the rewritten formula, e.g. `AG p` appears as `¬E(⊤ U ¬p)`.
  *

@@ -40,7 +40,7 @@ const testModel: Graph = {
     initial: [0],
 };
 
-describe("satisfyingStates against the thesis's own worked LTL example", () => {
+describe("satisfyingStates on a worked LTL example", () => {
     it.each([
         ["Xp", [0, 1]],
         ["Fq", [0, 1, 2, 3]],

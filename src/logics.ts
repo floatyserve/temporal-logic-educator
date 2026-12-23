@@ -1,4 +1,5 @@
 import * as ctl from "./ctl";
+import * as ctlStar from "./ctlStar";
 import { type FormulaParseResult, parseCtl, parseCtlStar, parseLtl } from "./formula";
 import * as ltl from "./ltl";
 import type { Formula, Graph, Node } from "./types";
@@ -19,7 +20,7 @@ export interface LogicDefinition {
 export const LOGICS: Readonly<Record<LogicId, LogicDefinition>> = {
     ltl: { label: "LTL", parse: parseLtl, check: ltl.satisfyingStates },
     ctl: { label: "CTL", parse: parseCtl, check: ctl.satisfyingStates },
-    ctlStar: { label: "CTL*", parse: parseCtlStar, check: null },
+    ctlStar: { label: "CTL*", parse: parseCtlStar, check: ctlStar.satisfyingStates },
 };
 
 export const LOGIC_IDS: readonly LogicId[] = ["ltl", "ctl", "ctlStar"];

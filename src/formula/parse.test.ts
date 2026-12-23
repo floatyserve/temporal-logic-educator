@@ -128,6 +128,43 @@ describe("parseCtlStar", () => {
         });
     });
 
+    it("binds A and E as tightly as ¬, so A F p ∧ q is (A F p) ∧ q", () => {
+        expect(parseCtlStar("A F p ∧ q")).toEqual({
+            success: true,
+            formula: {
+                kind: "and",
+                left: {
+                    kind: "forall",
+                    arg: { kind: "eventually", arg: { kind: "atom", prop: "p" } },
+                },
+                right: { kind: "atom", prop: "q" },
+            },
+        });
+    });
+
+    it.each(["AG p ∧ q", "EF p ∨ EG q", "AX p ⇒ q", "¬AX ¬EX p ∧ (q ⇒ AF p)", "A(p U q) ∧ EG ¬p"])(
+        "reads the CTL formula %s exactly as the CTL parser does",
+        (text) => {
+            expect(parseCtlStar(text)).toEqual(parseCtl(text));
+        },
+    );
+
+    it.each(["G p ∧ q", "F p ⇒ q", "p U q ∧ r", "X ¬p ∨ G q", "¬p U q", "G F p ∧ F q"])(
+        "reads the path formula in A(%s) exactly as the LTL parser reads it",
+        (text) => {
+            const ctlStar = parseCtlStar(`A(${text})`);
+            const ltl = parseLtl(text);
+            if (!ctlStar.success || !ltl.success) {
+                throw new Error(`failed to parse ${text}`);
+            }
+            expect(ctlStar.formula).toEqual({ kind: "forall", arg: ltl.formula });
+        },
+    );
+
+    it("needs parentheses around a longer path formula, as in A(p U q)", () => {
+        expect(parseCtlStar("A p U q").success).toBe(false);
+    });
+
     it("accepts a quantifier wrapping a parenthesised state formula, unlike strict CTL", () => {
         expect(parseCtlStar("A(p)")).toEqual({
             success: true,

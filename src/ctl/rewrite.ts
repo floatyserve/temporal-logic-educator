@@ -1,3 +1,4 @@
+import { negate } from "../formula";
 import type { Formula } from "../types";
 
 /*
@@ -15,17 +16,6 @@ import type { Formula } from "../types";
  * result is a DAG whose size stays linear in the input; check.ts caches by object identity and
  * labels each shared subformula once.
  */
-
-/**
- * Adds a negation, removing a double one: ψ ↦ ¬ψ, but ¬ψ ↦ ψ. Applied only to negations the
- * rewrite introduces, so a ¬¬p the user wrote stays as written.
- *
- * @param formula - The formula to negate.
- * @returns `formula.arg` if `formula` is a negation, otherwise `¬formula`.
- */
-function negate(formula: Formula): Formula {
-    return formula.kind === "not" ? formula.arg : { kind: "not", arg: formula };
-}
 
 /**
  * Rewrites a CTL formula into the existential normal form used by the labelling algorithm.

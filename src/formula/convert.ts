@@ -137,11 +137,11 @@ export class FormulaConverter extends FormulaVisitor<Formula> {
     });
     public override visitStateForall = (ctx: Ctx.StateForallContext): Formula => ({
         kind: "forall",
-        arg: this.visit(ctx.pathExpr())!,
+        arg: this.visit(ctx.pathUnary())!,
     });
     public override visitStateExists = (ctx: Ctx.StateExistsContext): Formula => ({
         kind: "exists",
-        arg: this.visit(ctx.pathExpr())!,
+        arg: this.visit(ctx.pathUnary())!,
     });
     public override visitStateAnd = (ctx: Ctx.StateAndContext): Formula => ({
         kind: "and",
@@ -159,25 +159,39 @@ export class FormulaConverter extends FormulaVisitor<Formula> {
         right: this.visit(ctx.stateExpr(1)!)!,
     });
 
-    public override visitPathState = (ctx: Ctx.PathStateContext): Formula =>
-        this.visit(ctx.stateExpr())!;
+    public override visitPathOperand = (ctx: Ctx.PathOperandContext): Formula =>
+        this.visit(ctx.pathUnary())!;
     public override visitPathParen = (ctx: Ctx.PathParenContext): Formula =>
         this.visit(ctx.pathExpr())!;
+    public override visitPathTrue = (_ctx: Ctx.PathTrueContext): Formula => ({ kind: "true" });
+    public override visitPathFalse = (_ctx: Ctx.PathFalseContext): Formula => ({ kind: "false" });
+    public override visitPathProp = (ctx: Ctx.PathPropContext): Formula => ({
+        kind: "atom",
+        prop: ctx.PROP().getText(),
+    });
     public override visitPathNot = (ctx: Ctx.PathNotContext): Formula => ({
         kind: "not",
-        arg: this.visit(ctx.pathExpr())!,
+        arg: this.visit(ctx.pathUnary())!,
     });
     public override visitPathNext = (ctx: Ctx.PathNextContext): Formula => ({
         kind: "next",
-        arg: this.visit(ctx.pathExpr())!,
+        arg: this.visit(ctx.pathUnary())!,
     });
     public override visitPathEventually = (ctx: Ctx.PathEventuallyContext): Formula => ({
         kind: "eventually",
-        arg: this.visit(ctx.pathExpr())!,
+        arg: this.visit(ctx.pathUnary())!,
     });
     public override visitPathGlobally = (ctx: Ctx.PathGloballyContext): Formula => ({
         kind: "globally",
-        arg: this.visit(ctx.pathExpr())!,
+        arg: this.visit(ctx.pathUnary())!,
+    });
+    public override visitPathForall = (ctx: Ctx.PathForallContext): Formula => ({
+        kind: "forall",
+        arg: this.visit(ctx.pathUnary())!,
+    });
+    public override visitPathExists = (ctx: Ctx.PathExistsContext): Formula => ({
+        kind: "exists",
+        arg: this.visit(ctx.pathUnary())!,
     });
     public override visitPathUntil = (ctx: Ctx.PathUntilContext): Formula => ({
         kind: "until",
