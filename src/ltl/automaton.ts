@@ -1,5 +1,5 @@
+import { formulaKey } from "../formula";
 import type { Formula } from "../types";
-import { formulaKey } from "./key.ts";
 
 /**
  * One state of the Büchi automaton.

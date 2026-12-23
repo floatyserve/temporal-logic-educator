@@ -1,5 +1,6 @@
+import * as ctl from "./ctl";
 import { type FormulaParseResult, parseCtl, parseCtlStar, parseLtl } from "./formula";
-import { satisfyingStates } from "./ltl";
+import * as ltl from "./ltl";
 import type { Formula, Graph, Node } from "./types";
 
 export type LogicId = "ltl" | "ctl" | "ctlStar";
@@ -16,8 +17,8 @@ export interface LogicDefinition {
  * The single place that knows which logics exist. Components only look entries up here.
  */
 export const LOGICS: Readonly<Record<LogicId, LogicDefinition>> = {
-    ltl: { label: "LTL", parse: parseLtl, check: satisfyingStates },
-    ctl: { label: "CTL", parse: parseCtl, check: null },
+    ltl: { label: "LTL", parse: parseLtl, check: ltl.satisfyingStates },
+    ctl: { label: "CTL", parse: parseCtl, check: ctl.satisfyingStates },
     ctlStar: { label: "CTL*", parse: parseCtlStar, check: null },
 };
 

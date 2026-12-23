@@ -38,7 +38,16 @@ describe("runCheck on the traffic light example", () => {
         expect(check("green")).toEqual({ satisfying: new Set([2]), holds: false });
     });
 
+    it.each([
+        ["AG AF green", true],
+        ["AG (red ∧ ¬yellow ⇒ AX (red ∧ yellow))", true],
+        ["AG (red ⇒ AX (red ∧ yellow))", false],
+        ["EF (red ∧ green)", false],
+    ])("CTL %s holds: %s", (formula, holds) => {
+        expect(check(formula, "ctl")?.holds).toBe(holds);
+    });
+
     it("returns null for a logic without a checker", () => {
-        expect(check("AG p", "ctl")).toBeNull();
+        expect(check("A G p", "ctlStar")).toBeNull();
     });
 });
