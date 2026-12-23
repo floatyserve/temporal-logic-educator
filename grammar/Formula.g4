@@ -40,8 +40,8 @@ ctlExpr
 
 stateExpr
     : NOT stateExpr                                  # StateNot
-    | FORALL pathExpr                                # StateForall
-    | EXISTS pathExpr                                # StateExists
+    | FORALL pathUnary                               # StateForall
+    | EXISTS pathUnary                               # StateExists
     | stateExpr AND stateExpr                        # StateAnd
     | stateExpr OR stateExpr                         # StateOr
     | <assoc = right> stateExpr IMPLIES stateExpr    # StateImplies
@@ -52,15 +52,23 @@ stateExpr
     ;
 
 pathExpr
-    : NOT pathExpr                                  # PathNot
-    | NEXT pathExpr                                 # PathNext
-    | EVENTUALLY pathExpr                           # PathEventually
-    | GLOBALLY pathExpr                             # PathGlobally
-    | pathExpr UNTIL pathExpr                       # PathUntil
+    : pathExpr UNTIL pathExpr                       # PathUntil
     | pathExpr AND pathExpr                         # PathAnd
     | pathExpr OR pathExpr                          # PathOr
     | <assoc = right> pathExpr IMPLIES pathExpr     # PathImplies
-    | stateExpr                                     # PathState
+    | pathUnary                                     # PathOperand
+    ;
+
+pathUnary
+    : NOT pathUnary                                 # PathNot
+    | NEXT pathUnary                                # PathNext
+    | EVENTUALLY pathUnary                          # PathEventually
+    | GLOBALLY pathUnary                            # PathGlobally
+    | FORALL pathUnary                              # PathForall
+    | EXISTS pathUnary                              # PathExists
+    | TRUE                                          # PathTrue
+    | FALSE                                         # PathFalse
+    | PROP                                          # PathProp
     | LPAREN pathExpr RPAREN                        # PathParen
     ;
 

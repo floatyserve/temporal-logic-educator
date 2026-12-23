@@ -35,6 +35,7 @@ export class FormulaParser extends antlr.Parser {
     public static readonly RULE_ctlExpr = 4;
     public static readonly RULE_stateExpr = 5;
     public static readonly RULE_pathExpr = 6;
+    public static readonly RULE_pathUnary = 7;
 
     public static readonly literalNames = [
         null, "'\\u00AC'", "'\\u2227'", "'\\u2228'", "'\\u21D2'", "'\\u22A4'", 
@@ -48,7 +49,7 @@ export class FormulaParser extends antlr.Parser {
     ];
     public static readonly ruleNames = [
         "ltlFormula", "ctlFormula", "ctlStarFormula", "ltlExpr", "ctlExpr", 
-        "stateExpr", "pathExpr",
+        "stateExpr", "pathExpr", "pathUnary",
     ];
 
     public get grammarFileName(): string { return "Formula.g4"; }
@@ -71,9 +72,9 @@ export class FormulaParser extends antlr.Parser {
         try {
             this.enterOuterAlt(localContext, 1);
             {
-            this.state = 14;
+            this.state = 16;
             this.ltlExpr(0);
-            this.state = 15;
+            this.state = 17;
             this.match(FormulaParser.EOF);
             }
         }
@@ -96,9 +97,9 @@ export class FormulaParser extends antlr.Parser {
         try {
             this.enterOuterAlt(localContext, 1);
             {
-            this.state = 17;
+            this.state = 19;
             this.ctlExpr(0);
-            this.state = 18;
+            this.state = 20;
             this.match(FormulaParser.EOF);
             }
         }
@@ -121,9 +122,9 @@ export class FormulaParser extends antlr.Parser {
         try {
             this.enterOuterAlt(localContext, 1);
             {
-            this.state = 20;
+            this.state = 22;
             this.stateExpr(0);
-            this.state = 21;
+            this.state = 23;
             this.match(FormulaParser.EOF);
             }
         }
@@ -158,7 +159,7 @@ export class FormulaParser extends antlr.Parser {
             let alternative: number;
             this.enterOuterAlt(localContext, 1);
             {
-            this.state = 39;
+            this.state = 41;
             this.errorHandler.sync(this);
             switch (this.tokenStream.LA(1)) {
             case FormulaParser.NOT:
@@ -167,9 +168,9 @@ export class FormulaParser extends antlr.Parser {
                 this.context = localContext;
                 previousContext = localContext;
 
-                this.state = 24;
+                this.state = 26;
                 this.match(FormulaParser.NOT);
-                this.state = 25;
+                this.state = 27;
                 this.ltlExpr(12);
                 }
                 break;
@@ -178,9 +179,9 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new LtlNextContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 26;
+                this.state = 28;
                 this.match(FormulaParser.NEXT);
-                this.state = 27;
+                this.state = 29;
                 this.ltlExpr(11);
                 }
                 break;
@@ -189,9 +190,9 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new LtlEventuallyContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 28;
+                this.state = 30;
                 this.match(FormulaParser.EVENTUALLY);
-                this.state = 29;
+                this.state = 31;
                 this.ltlExpr(10);
                 }
                 break;
@@ -200,9 +201,9 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new LtlGloballyContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 30;
+                this.state = 32;
                 this.match(FormulaParser.GLOBALLY);
-                this.state = 31;
+                this.state = 33;
                 this.ltlExpr(9);
                 }
                 break;
@@ -211,7 +212,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new LtlTrueContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 32;
+                this.state = 34;
                 this.match(FormulaParser.TRUE);
                 }
                 break;
@@ -220,7 +221,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new LtlFalseContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 33;
+                this.state = 35;
                 this.match(FormulaParser.FALSE);
                 }
                 break;
@@ -229,7 +230,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new LtlPropContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 34;
+                this.state = 36;
                 this.match(FormulaParser.PROP);
                 }
                 break;
@@ -238,11 +239,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new LtlParenContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 35;
-                this.match(FormulaParser.LPAREN);
-                this.state = 36;
-                this.ltlExpr(0);
                 this.state = 37;
+                this.match(FormulaParser.LPAREN);
+                this.state = 38;
+                this.ltlExpr(0);
+                this.state = 39;
                 this.match(FormulaParser.RPAREN);
                 }
                 break;
@@ -250,7 +251,7 @@ export class FormulaParser extends antlr.Parser {
                 throw new antlr.NoViableAltException(this);
             }
             this.context!.stop = this.tokenStream.LT(-1);
-            this.state = 55;
+            this.state = 57;
             this.errorHandler.sync(this);
             alternative = this.interpreter.adaptivePredict(this.tokenStream, 2, this.context);
             while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -260,20 +261,20 @@ export class FormulaParser extends antlr.Parser {
                     }
                     previousContext = localContext;
                     {
-                    this.state = 53;
+                    this.state = 55;
                     this.errorHandler.sync(this);
                     switch (this.interpreter.adaptivePredict(this.tokenStream, 1, this.context) ) {
                     case 1:
                         {
                         localContext = new LtlUntilContext(new LtlExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_ltlExpr);
-                        this.state = 41;
+                        this.state = 43;
                         if (!(this.precpred(this.context, 8))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 8)");
                         }
-                        this.state = 42;
+                        this.state = 44;
                         this.match(FormulaParser.UNTIL);
-                        this.state = 43;
+                        this.state = 45;
                         this.ltlExpr(9);
                         }
                         break;
@@ -281,13 +282,13 @@ export class FormulaParser extends antlr.Parser {
                         {
                         localContext = new LtlAndContext(new LtlExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_ltlExpr);
-                        this.state = 44;
+                        this.state = 46;
                         if (!(this.precpred(this.context, 7))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 7)");
                         }
-                        this.state = 45;
+                        this.state = 47;
                         this.match(FormulaParser.AND);
-                        this.state = 46;
+                        this.state = 48;
                         this.ltlExpr(8);
                         }
                         break;
@@ -295,13 +296,13 @@ export class FormulaParser extends antlr.Parser {
                         {
                         localContext = new LtlOrContext(new LtlExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_ltlExpr);
-                        this.state = 47;
+                        this.state = 49;
                         if (!(this.precpred(this.context, 6))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 6)");
                         }
-                        this.state = 48;
+                        this.state = 50;
                         this.match(FormulaParser.OR);
-                        this.state = 49;
+                        this.state = 51;
                         this.ltlExpr(7);
                         }
                         break;
@@ -309,20 +310,20 @@ export class FormulaParser extends antlr.Parser {
                         {
                         localContext = new LtlImpliesContext(new LtlExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_ltlExpr);
-                        this.state = 50;
+                        this.state = 52;
                         if (!(this.precpred(this.context, 5))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 5)");
                         }
-                        this.state = 51;
+                        this.state = 53;
                         this.match(FormulaParser.IMPLIES);
-                        this.state = 52;
+                        this.state = 54;
                         this.ltlExpr(5);
                         }
                         break;
                     }
                     }
                 }
-                this.state = 57;
+                this.state = 59;
                 this.errorHandler.sync(this);
                 alternative = this.interpreter.adaptivePredict(this.tokenStream, 2, this.context);
             }
@@ -359,7 +360,7 @@ export class FormulaParser extends antlr.Parser {
             let alternative: number;
             this.enterOuterAlt(localContext, 1);
             {
-            this.state = 100;
+            this.state = 102;
             this.errorHandler.sync(this);
             switch (this.interpreter.adaptivePredict(this.tokenStream, 3, this.context) ) {
             case 1:
@@ -368,9 +369,9 @@ export class FormulaParser extends antlr.Parser {
                 this.context = localContext;
                 previousContext = localContext;
 
-                this.state = 59;
+                this.state = 61;
                 this.match(FormulaParser.NOT);
-                this.state = 60;
+                this.state = 62;
                 this.ctlExpr(16);
                 }
                 break;
@@ -379,11 +380,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlAxContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 61;
-                this.match(FormulaParser.FORALL);
-                this.state = 62;
-                this.match(FormulaParser.NEXT);
                 this.state = 63;
+                this.match(FormulaParser.FORALL);
+                this.state = 64;
+                this.match(FormulaParser.NEXT);
+                this.state = 65;
                 this.ctlExpr(15);
                 }
                 break;
@@ -392,11 +393,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlExContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 64;
-                this.match(FormulaParser.EXISTS);
-                this.state = 65;
-                this.match(FormulaParser.NEXT);
                 this.state = 66;
+                this.match(FormulaParser.EXISTS);
+                this.state = 67;
+                this.match(FormulaParser.NEXT);
+                this.state = 68;
                 this.ctlExpr(14);
                 }
                 break;
@@ -405,11 +406,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlAfContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 67;
-                this.match(FormulaParser.FORALL);
-                this.state = 68;
-                this.match(FormulaParser.EVENTUALLY);
                 this.state = 69;
+                this.match(FormulaParser.FORALL);
+                this.state = 70;
+                this.match(FormulaParser.EVENTUALLY);
+                this.state = 71;
                 this.ctlExpr(13);
                 }
                 break;
@@ -418,11 +419,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlEfContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 70;
-                this.match(FormulaParser.EXISTS);
-                this.state = 71;
-                this.match(FormulaParser.EVENTUALLY);
                 this.state = 72;
+                this.match(FormulaParser.EXISTS);
+                this.state = 73;
+                this.match(FormulaParser.EVENTUALLY);
+                this.state = 74;
                 this.ctlExpr(12);
                 }
                 break;
@@ -431,11 +432,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlAgContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 73;
-                this.match(FormulaParser.FORALL);
-                this.state = 74;
-                this.match(FormulaParser.GLOBALLY);
                 this.state = 75;
+                this.match(FormulaParser.FORALL);
+                this.state = 76;
+                this.match(FormulaParser.GLOBALLY);
+                this.state = 77;
                 this.ctlExpr(11);
                 }
                 break;
@@ -444,11 +445,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlEgContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 76;
-                this.match(FormulaParser.EXISTS);
-                this.state = 77;
-                this.match(FormulaParser.GLOBALLY);
                 this.state = 78;
+                this.match(FormulaParser.EXISTS);
+                this.state = 79;
+                this.match(FormulaParser.GLOBALLY);
+                this.state = 80;
                 this.ctlExpr(10);
                 }
                 break;
@@ -457,17 +458,17 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlAuContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 79;
-                this.match(FormulaParser.FORALL);
-                this.state = 80;
-                this.match(FormulaParser.LPAREN);
                 this.state = 81;
-                this.ctlExpr(0);
+                this.match(FormulaParser.FORALL);
                 this.state = 82;
-                this.match(FormulaParser.UNTIL);
+                this.match(FormulaParser.LPAREN);
                 this.state = 83;
                 this.ctlExpr(0);
                 this.state = 84;
+                this.match(FormulaParser.UNTIL);
+                this.state = 85;
+                this.ctlExpr(0);
+                this.state = 86;
                 this.match(FormulaParser.RPAREN);
                 }
                 break;
@@ -476,17 +477,17 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlEuContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 86;
-                this.match(FormulaParser.EXISTS);
-                this.state = 87;
-                this.match(FormulaParser.LPAREN);
                 this.state = 88;
-                this.ctlExpr(0);
+                this.match(FormulaParser.EXISTS);
                 this.state = 89;
-                this.match(FormulaParser.UNTIL);
+                this.match(FormulaParser.LPAREN);
                 this.state = 90;
                 this.ctlExpr(0);
                 this.state = 91;
+                this.match(FormulaParser.UNTIL);
+                this.state = 92;
+                this.ctlExpr(0);
+                this.state = 93;
                 this.match(FormulaParser.RPAREN);
                 }
                 break;
@@ -495,7 +496,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlTrueContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 93;
+                this.state = 95;
                 this.match(FormulaParser.TRUE);
                 }
                 break;
@@ -504,7 +505,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlFalseContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 94;
+                this.state = 96;
                 this.match(FormulaParser.FALSE);
                 }
                 break;
@@ -513,7 +514,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlPropContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 95;
+                this.state = 97;
                 this.match(FormulaParser.PROP);
                 }
                 break;
@@ -522,17 +523,17 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new CtlParenContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 96;
-                this.match(FormulaParser.LPAREN);
-                this.state = 97;
-                this.ctlExpr(0);
                 this.state = 98;
+                this.match(FormulaParser.LPAREN);
+                this.state = 99;
+                this.ctlExpr(0);
+                this.state = 100;
                 this.match(FormulaParser.RPAREN);
                 }
                 break;
             }
             this.context!.stop = this.tokenStream.LT(-1);
-            this.state = 113;
+            this.state = 115;
             this.errorHandler.sync(this);
             alternative = this.interpreter.adaptivePredict(this.tokenStream, 5, this.context);
             while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -542,20 +543,20 @@ export class FormulaParser extends antlr.Parser {
                     }
                     previousContext = localContext;
                     {
-                    this.state = 111;
+                    this.state = 113;
                     this.errorHandler.sync(this);
                     switch (this.interpreter.adaptivePredict(this.tokenStream, 4, this.context) ) {
                     case 1:
                         {
                         localContext = new CtlAndContext(new CtlExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_ctlExpr);
-                        this.state = 102;
+                        this.state = 104;
                         if (!(this.precpred(this.context, 7))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 7)");
                         }
-                        this.state = 103;
+                        this.state = 105;
                         this.match(FormulaParser.AND);
-                        this.state = 104;
+                        this.state = 106;
                         this.ctlExpr(8);
                         }
                         break;
@@ -563,13 +564,13 @@ export class FormulaParser extends antlr.Parser {
                         {
                         localContext = new CtlOrContext(new CtlExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_ctlExpr);
-                        this.state = 105;
+                        this.state = 107;
                         if (!(this.precpred(this.context, 6))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 6)");
                         }
-                        this.state = 106;
+                        this.state = 108;
                         this.match(FormulaParser.OR);
-                        this.state = 107;
+                        this.state = 109;
                         this.ctlExpr(7);
                         }
                         break;
@@ -577,20 +578,20 @@ export class FormulaParser extends antlr.Parser {
                         {
                         localContext = new CtlImpliesContext(new CtlExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_ctlExpr);
-                        this.state = 108;
+                        this.state = 110;
                         if (!(this.precpred(this.context, 5))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 5)");
                         }
-                        this.state = 109;
+                        this.state = 111;
                         this.match(FormulaParser.IMPLIES);
-                        this.state = 110;
+                        this.state = 112;
                         this.ctlExpr(5);
                         }
                         break;
                     }
                     }
                 }
-                this.state = 115;
+                this.state = 117;
                 this.errorHandler.sync(this);
                 alternative = this.interpreter.adaptivePredict(this.tokenStream, 5, this.context);
             }
@@ -627,7 +628,7 @@ export class FormulaParser extends antlr.Parser {
             let alternative: number;
             this.enterOuterAlt(localContext, 1);
             {
-            this.state = 130;
+            this.state = 132;
             this.errorHandler.sync(this);
             switch (this.tokenStream.LA(1)) {
             case FormulaParser.NOT:
@@ -636,9 +637,9 @@ export class FormulaParser extends antlr.Parser {
                 this.context = localContext;
                 previousContext = localContext;
 
-                this.state = 117;
+                this.state = 119;
                 this.match(FormulaParser.NOT);
-                this.state = 118;
+                this.state = 120;
                 this.stateExpr(10);
                 }
                 break;
@@ -647,10 +648,10 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new StateForallContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 119;
+                this.state = 121;
                 this.match(FormulaParser.FORALL);
-                this.state = 120;
-                this.pathExpr(0);
+                this.state = 122;
+                this.pathUnary();
                 }
                 break;
             case FormulaParser.EXISTS:
@@ -658,10 +659,10 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new StateExistsContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 121;
+                this.state = 123;
                 this.match(FormulaParser.EXISTS);
-                this.state = 122;
-                this.pathExpr(0);
+                this.state = 124;
+                this.pathUnary();
                 }
                 break;
             case FormulaParser.TRUE:
@@ -669,7 +670,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new StateTrueContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 123;
+                this.state = 125;
                 this.match(FormulaParser.TRUE);
                 }
                 break;
@@ -678,7 +679,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new StateFalseContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 124;
+                this.state = 126;
                 this.match(FormulaParser.FALSE);
                 }
                 break;
@@ -687,7 +688,7 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new StatePropContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 125;
+                this.state = 127;
                 this.match(FormulaParser.PROP);
                 }
                 break;
@@ -696,11 +697,11 @@ export class FormulaParser extends antlr.Parser {
                 localContext = new StateParenContext(localContext);
                 this.context = localContext;
                 previousContext = localContext;
-                this.state = 126;
-                this.match(FormulaParser.LPAREN);
-                this.state = 127;
-                this.stateExpr(0);
                 this.state = 128;
+                this.match(FormulaParser.LPAREN);
+                this.state = 129;
+                this.stateExpr(0);
+                this.state = 130;
                 this.match(FormulaParser.RPAREN);
                 }
                 break;
@@ -708,7 +709,7 @@ export class FormulaParser extends antlr.Parser {
                 throw new antlr.NoViableAltException(this);
             }
             this.context!.stop = this.tokenStream.LT(-1);
-            this.state = 143;
+            this.state = 145;
             this.errorHandler.sync(this);
             alternative = this.interpreter.adaptivePredict(this.tokenStream, 8, this.context);
             while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
@@ -718,20 +719,20 @@ export class FormulaParser extends antlr.Parser {
                     }
                     previousContext = localContext;
                     {
-                    this.state = 141;
+                    this.state = 143;
                     this.errorHandler.sync(this);
                     switch (this.interpreter.adaptivePredict(this.tokenStream, 7, this.context) ) {
                     case 1:
                         {
                         localContext = new StateAndContext(new StateExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_stateExpr);
-                        this.state = 132;
+                        this.state = 134;
                         if (!(this.precpred(this.context, 7))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 7)");
                         }
-                        this.state = 133;
+                        this.state = 135;
                         this.match(FormulaParser.AND);
-                        this.state = 134;
+                        this.state = 136;
                         this.stateExpr(8);
                         }
                         break;
@@ -739,13 +740,13 @@ export class FormulaParser extends antlr.Parser {
                         {
                         localContext = new StateOrContext(new StateExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_stateExpr);
-                        this.state = 135;
+                        this.state = 137;
                         if (!(this.precpred(this.context, 6))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 6)");
                         }
-                        this.state = 136;
+                        this.state = 138;
                         this.match(FormulaParser.OR);
-                        this.state = 137;
+                        this.state = 139;
                         this.stateExpr(7);
                         }
                         break;
@@ -753,20 +754,20 @@ export class FormulaParser extends antlr.Parser {
                         {
                         localContext = new StateImpliesContext(new StateExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_stateExpr);
-                        this.state = 138;
+                        this.state = 140;
                         if (!(this.precpred(this.context, 5))) {
                             throw this.createFailedPredicateException("this.precpred(this.context, 5)");
                         }
-                        this.state = 139;
+                        this.state = 141;
                         this.match(FormulaParser.IMPLIES);
-                        this.state = 140;
+                        this.state = 142;
                         this.stateExpr(5);
                         }
                         break;
                     }
                     }
                 }
-                this.state = 145;
+                this.state = 147;
                 this.errorHandler.sync(this);
                 alternative = this.interpreter.adaptivePredict(this.tokenStream, 8, this.context);
             }
@@ -803,81 +804,18 @@ export class FormulaParser extends antlr.Parser {
             let alternative: number;
             this.enterOuterAlt(localContext, 1);
             {
-            this.state = 160;
-            this.errorHandler.sync(this);
-            switch (this.interpreter.adaptivePredict(this.tokenStream, 9, this.context) ) {
-            case 1:
-                {
-                localContext = new PathNotContext(localContext);
-                this.context = localContext;
-                previousContext = localContext;
+            {
+            localContext = new PathOperandContext(localContext);
+            this.context = localContext;
+            previousContext = localContext;
 
-                this.state = 147;
-                this.match(FormulaParser.NOT);
-                this.state = 148;
-                this.pathExpr(10);
-                }
-                break;
-            case 2:
-                {
-                localContext = new PathNextContext(localContext);
-                this.context = localContext;
-                previousContext = localContext;
-                this.state = 149;
-                this.match(FormulaParser.NEXT);
-                this.state = 150;
-                this.pathExpr(9);
-                }
-                break;
-            case 3:
-                {
-                localContext = new PathEventuallyContext(localContext);
-                this.context = localContext;
-                previousContext = localContext;
-                this.state = 151;
-                this.match(FormulaParser.EVENTUALLY);
-                this.state = 152;
-                this.pathExpr(8);
-                }
-                break;
-            case 4:
-                {
-                localContext = new PathGloballyContext(localContext);
-                this.context = localContext;
-                previousContext = localContext;
-                this.state = 153;
-                this.match(FormulaParser.GLOBALLY);
-                this.state = 154;
-                this.pathExpr(7);
-                }
-                break;
-            case 5:
-                {
-                localContext = new PathStateContext(localContext);
-                this.context = localContext;
-                previousContext = localContext;
-                this.state = 155;
-                this.stateExpr(0);
-                }
-                break;
-            case 6:
-                {
-                localContext = new PathParenContext(localContext);
-                this.context = localContext;
-                previousContext = localContext;
-                this.state = 156;
-                this.match(FormulaParser.LPAREN);
-                this.state = 157;
-                this.pathExpr(0);
-                this.state = 158;
-                this.match(FormulaParser.RPAREN);
-                }
-                break;
+            this.state = 149;
+            this.pathUnary();
             }
             this.context!.stop = this.tokenStream.LT(-1);
-            this.state = 176;
+            this.state = 165;
             this.errorHandler.sync(this);
-            alternative = this.interpreter.adaptivePredict(this.tokenStream, 11, this.context);
+            alternative = this.interpreter.adaptivePredict(this.tokenStream, 10, this.context);
             while (alternative !== 2 && alternative !== antlr.ATN.INVALID_ALT_NUMBER) {
                 if (alternative === 1) {
                     if (this.parseListeners != null) {
@@ -885,71 +823,71 @@ export class FormulaParser extends antlr.Parser {
                     }
                     previousContext = localContext;
                     {
-                    this.state = 174;
+                    this.state = 163;
                     this.errorHandler.sync(this);
-                    switch (this.interpreter.adaptivePredict(this.tokenStream, 10, this.context) ) {
+                    switch (this.interpreter.adaptivePredict(this.tokenStream, 9, this.context) ) {
                     case 1:
                         {
                         localContext = new PathUntilContext(new PathExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_pathExpr);
-                        this.state = 162;
-                        if (!(this.precpred(this.context, 6))) {
-                            throw this.createFailedPredicateException("this.precpred(this.context, 6)");
+                        this.state = 151;
+                        if (!(this.precpred(this.context, 5))) {
+                            throw this.createFailedPredicateException("this.precpred(this.context, 5)");
                         }
-                        this.state = 163;
+                        this.state = 152;
                         this.match(FormulaParser.UNTIL);
-                        this.state = 164;
-                        this.pathExpr(7);
+                        this.state = 153;
+                        this.pathExpr(6);
                         }
                         break;
                     case 2:
                         {
                         localContext = new PathAndContext(new PathExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_pathExpr);
-                        this.state = 165;
-                        if (!(this.precpred(this.context, 5))) {
-                            throw this.createFailedPredicateException("this.precpred(this.context, 5)");
+                        this.state = 154;
+                        if (!(this.precpred(this.context, 4))) {
+                            throw this.createFailedPredicateException("this.precpred(this.context, 4)");
                         }
-                        this.state = 166;
+                        this.state = 155;
                         this.match(FormulaParser.AND);
-                        this.state = 167;
-                        this.pathExpr(6);
+                        this.state = 156;
+                        this.pathExpr(5);
                         }
                         break;
                     case 3:
                         {
                         localContext = new PathOrContext(new PathExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_pathExpr);
-                        this.state = 168;
-                        if (!(this.precpred(this.context, 4))) {
-                            throw this.createFailedPredicateException("this.precpred(this.context, 4)");
+                        this.state = 157;
+                        if (!(this.precpred(this.context, 3))) {
+                            throw this.createFailedPredicateException("this.precpred(this.context, 3)");
                         }
-                        this.state = 169;
+                        this.state = 158;
                         this.match(FormulaParser.OR);
-                        this.state = 170;
-                        this.pathExpr(5);
+                        this.state = 159;
+                        this.pathExpr(4);
                         }
                         break;
                     case 4:
                         {
                         localContext = new PathImpliesContext(new PathExprContext(parentContext, parentState));
                         this.pushNewRecursionContext(localContext, _startState, FormulaParser.RULE_pathExpr);
-                        this.state = 171;
-                        if (!(this.precpred(this.context, 3))) {
-                            throw this.createFailedPredicateException("this.precpred(this.context, 3)");
+                        this.state = 160;
+                        if (!(this.precpred(this.context, 2))) {
+                            throw this.createFailedPredicateException("this.precpred(this.context, 2)");
                         }
-                        this.state = 172;
+                        this.state = 161;
                         this.match(FormulaParser.IMPLIES);
-                        this.state = 173;
-                        this.pathExpr(3);
+                        this.state = 162;
+                        this.pathExpr(2);
                         }
                         break;
                     }
                     }
                 }
-                this.state = 178;
+                this.state = 167;
                 this.errorHandler.sync(this);
-                alternative = this.interpreter.adaptivePredict(this.tokenStream, 11, this.context);
+                alternative = this.interpreter.adaptivePredict(this.tokenStream, 10, this.context);
             }
             }
         }
@@ -963,6 +901,126 @@ export class FormulaParser extends antlr.Parser {
         }
         finally {
             this.unrollRecursionContexts(parentContext);
+        }
+        return localContext;
+    }
+    public pathUnary(): PathUnaryContext {
+        let localContext = new PathUnaryContext(this.context, this.state);
+        this.enterRule(localContext, 14, FormulaParser.RULE_pathUnary);
+        try {
+            this.state = 187;
+            this.errorHandler.sync(this);
+            switch (this.tokenStream.LA(1)) {
+            case FormulaParser.NOT:
+                localContext = new PathNotContext(localContext);
+                this.enterOuterAlt(localContext, 1);
+                {
+                this.state = 168;
+                this.match(FormulaParser.NOT);
+                this.state = 169;
+                this.pathUnary();
+                }
+                break;
+            case FormulaParser.NEXT:
+                localContext = new PathNextContext(localContext);
+                this.enterOuterAlt(localContext, 2);
+                {
+                this.state = 170;
+                this.match(FormulaParser.NEXT);
+                this.state = 171;
+                this.pathUnary();
+                }
+                break;
+            case FormulaParser.EVENTUALLY:
+                localContext = new PathEventuallyContext(localContext);
+                this.enterOuterAlt(localContext, 3);
+                {
+                this.state = 172;
+                this.match(FormulaParser.EVENTUALLY);
+                this.state = 173;
+                this.pathUnary();
+                }
+                break;
+            case FormulaParser.GLOBALLY:
+                localContext = new PathGloballyContext(localContext);
+                this.enterOuterAlt(localContext, 4);
+                {
+                this.state = 174;
+                this.match(FormulaParser.GLOBALLY);
+                this.state = 175;
+                this.pathUnary();
+                }
+                break;
+            case FormulaParser.FORALL:
+                localContext = new PathForallContext(localContext);
+                this.enterOuterAlt(localContext, 5);
+                {
+                this.state = 176;
+                this.match(FormulaParser.FORALL);
+                this.state = 177;
+                this.pathUnary();
+                }
+                break;
+            case FormulaParser.EXISTS:
+                localContext = new PathExistsContext(localContext);
+                this.enterOuterAlt(localContext, 6);
+                {
+                this.state = 178;
+                this.match(FormulaParser.EXISTS);
+                this.state = 179;
+                this.pathUnary();
+                }
+                break;
+            case FormulaParser.TRUE:
+                localContext = new PathTrueContext(localContext);
+                this.enterOuterAlt(localContext, 7);
+                {
+                this.state = 180;
+                this.match(FormulaParser.TRUE);
+                }
+                break;
+            case FormulaParser.FALSE:
+                localContext = new PathFalseContext(localContext);
+                this.enterOuterAlt(localContext, 8);
+                {
+                this.state = 181;
+                this.match(FormulaParser.FALSE);
+                }
+                break;
+            case FormulaParser.PROP:
+                localContext = new PathPropContext(localContext);
+                this.enterOuterAlt(localContext, 9);
+                {
+                this.state = 182;
+                this.match(FormulaParser.PROP);
+                }
+                break;
+            case FormulaParser.LPAREN:
+                localContext = new PathParenContext(localContext);
+                this.enterOuterAlt(localContext, 10);
+                {
+                this.state = 183;
+                this.match(FormulaParser.LPAREN);
+                this.state = 184;
+                this.pathExpr(0);
+                this.state = 185;
+                this.match(FormulaParser.RPAREN);
+                }
+                break;
+            default:
+                throw new antlr.NoViableAltException(this);
+            }
+        }
+        catch (re) {
+            if (re instanceof antlr.RecognitionException) {
+                this.errorHandler.reportError(this, re);
+                this.errorHandler.recover(this, re);
+            } else {
+                throw re;
+            }
+        }
+        finally {
+            this.exitRule();
         }
         return localContext;
     }
@@ -1018,83 +1076,87 @@ export class FormulaParser extends antlr.Parser {
     private pathExpr_sempred(localContext: PathExprContext | null, predIndex: number): boolean {
         switch (predIndex) {
         case 10:
-            return this.precpred(this.context, 6);
-        case 11:
             return this.precpred(this.context, 5);
-        case 12:
+        case 11:
             return this.precpred(this.context, 4);
-        case 13:
+        case 12:
             return this.precpred(this.context, 3);
+        case 13:
+            return this.precpred(this.context, 2);
         }
         return true;
     }
 
     public static readonly _serializedATN: number[] = [
-        4,1,16,180,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
-        6,1,0,1,0,1,0,1,1,1,1,1,1,1,2,1,2,1,2,1,3,1,3,1,3,1,3,1,3,1,3,1,
-        3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,3,3,40,8,3,1,3,1,3,1,3,1,3,
-        1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,5,3,54,8,3,10,3,12,3,57,9,3,1,4,
+        4,1,16,190,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        6,2,7,7,7,1,0,1,0,1,0,1,1,1,1,1,1,1,2,1,2,1,2,1,3,1,3,1,3,1,3,1,
+        3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,3,3,42,8,3,1,3,1,3,
+        1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,1,3,5,3,56,8,3,10,3,12,3,59,
+        9,3,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,
         1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,
-        1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,
-        1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,3,4,101,8,4,1,4,1,4,1,4,1,4,
-        1,4,1,4,1,4,1,4,1,4,5,4,112,8,4,10,4,12,4,115,9,4,1,5,1,5,1,5,1,
-        5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,3,5,131,8,5,1,5,1,5,1,
-        5,1,5,1,5,1,5,1,5,1,5,1,5,5,5,142,8,5,10,5,12,5,145,9,5,1,6,1,6,
-        1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,3,6,161,8,6,1,6,
-        1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,5,6,175,8,6,10,6,12,
-        6,178,9,6,1,6,0,4,6,8,10,12,7,0,2,4,6,8,10,12,0,0,216,0,14,1,0,0,
-        0,2,17,1,0,0,0,4,20,1,0,0,0,6,39,1,0,0,0,8,100,1,0,0,0,10,130,1,
-        0,0,0,12,160,1,0,0,0,14,15,3,6,3,0,15,16,5,0,0,1,16,1,1,0,0,0,17,
-        18,3,8,4,0,18,19,5,0,0,1,19,3,1,0,0,0,20,21,3,10,5,0,21,22,5,0,0,
-        1,22,5,1,0,0,0,23,24,6,3,-1,0,24,25,5,1,0,0,25,40,3,6,3,12,26,27,
-        5,7,0,0,27,40,3,6,3,11,28,29,5,8,0,0,29,40,3,6,3,10,30,31,5,9,0,
-        0,31,40,3,6,3,9,32,40,5,5,0,0,33,40,5,6,0,0,34,40,5,15,0,0,35,36,
-        5,13,0,0,36,37,3,6,3,0,37,38,5,14,0,0,38,40,1,0,0,0,39,23,1,0,0,
-        0,39,26,1,0,0,0,39,28,1,0,0,0,39,30,1,0,0,0,39,32,1,0,0,0,39,33,
-        1,0,0,0,39,34,1,0,0,0,39,35,1,0,0,0,40,55,1,0,0,0,41,42,10,8,0,0,
-        42,43,5,10,0,0,43,54,3,6,3,9,44,45,10,7,0,0,45,46,5,2,0,0,46,54,
-        3,6,3,8,47,48,10,6,0,0,48,49,5,3,0,0,49,54,3,6,3,7,50,51,10,5,0,
-        0,51,52,5,4,0,0,52,54,3,6,3,5,53,41,1,0,0,0,53,44,1,0,0,0,53,47,
-        1,0,0,0,53,50,1,0,0,0,54,57,1,0,0,0,55,53,1,0,0,0,55,56,1,0,0,0,
-        56,7,1,0,0,0,57,55,1,0,0,0,58,59,6,4,-1,0,59,60,5,1,0,0,60,101,3,
-        8,4,16,61,62,5,11,0,0,62,63,5,7,0,0,63,101,3,8,4,15,64,65,5,12,0,
-        0,65,66,5,7,0,0,66,101,3,8,4,14,67,68,5,11,0,0,68,69,5,8,0,0,69,
-        101,3,8,4,13,70,71,5,12,0,0,71,72,5,8,0,0,72,101,3,8,4,12,73,74,
-        5,11,0,0,74,75,5,9,0,0,75,101,3,8,4,11,76,77,5,12,0,0,77,78,5,9,
-        0,0,78,101,3,8,4,10,79,80,5,11,0,0,80,81,5,13,0,0,81,82,3,8,4,0,
-        82,83,5,10,0,0,83,84,3,8,4,0,84,85,5,14,0,0,85,101,1,0,0,0,86,87,
-        5,12,0,0,87,88,5,13,0,0,88,89,3,8,4,0,89,90,5,10,0,0,90,91,3,8,4,
-        0,91,92,5,14,0,0,92,101,1,0,0,0,93,101,5,5,0,0,94,101,5,6,0,0,95,
-        101,5,15,0,0,96,97,5,13,0,0,97,98,3,8,4,0,98,99,5,14,0,0,99,101,
-        1,0,0,0,100,58,1,0,0,0,100,61,1,0,0,0,100,64,1,0,0,0,100,67,1,0,
-        0,0,100,70,1,0,0,0,100,73,1,0,0,0,100,76,1,0,0,0,100,79,1,0,0,0,
-        100,86,1,0,0,0,100,93,1,0,0,0,100,94,1,0,0,0,100,95,1,0,0,0,100,
-        96,1,0,0,0,101,113,1,0,0,0,102,103,10,7,0,0,103,104,5,2,0,0,104,
-        112,3,8,4,8,105,106,10,6,0,0,106,107,5,3,0,0,107,112,3,8,4,7,108,
-        109,10,5,0,0,109,110,5,4,0,0,110,112,3,8,4,5,111,102,1,0,0,0,111,
-        105,1,0,0,0,111,108,1,0,0,0,112,115,1,0,0,0,113,111,1,0,0,0,113,
-        114,1,0,0,0,114,9,1,0,0,0,115,113,1,0,0,0,116,117,6,5,-1,0,117,118,
-        5,1,0,0,118,131,3,10,5,10,119,120,5,11,0,0,120,131,3,12,6,0,121,
-        122,5,12,0,0,122,131,3,12,6,0,123,131,5,5,0,0,124,131,5,6,0,0,125,
-        131,5,15,0,0,126,127,5,13,0,0,127,128,3,10,5,0,128,129,5,14,0,0,
-        129,131,1,0,0,0,130,116,1,0,0,0,130,119,1,0,0,0,130,121,1,0,0,0,
-        130,123,1,0,0,0,130,124,1,0,0,0,130,125,1,0,0,0,130,126,1,0,0,0,
-        131,143,1,0,0,0,132,133,10,7,0,0,133,134,5,2,0,0,134,142,3,10,5,
-        8,135,136,10,6,0,0,136,137,5,3,0,0,137,142,3,10,5,7,138,139,10,5,
-        0,0,139,140,5,4,0,0,140,142,3,10,5,5,141,132,1,0,0,0,141,135,1,0,
-        0,0,141,138,1,0,0,0,142,145,1,0,0,0,143,141,1,0,0,0,143,144,1,0,
-        0,0,144,11,1,0,0,0,145,143,1,0,0,0,146,147,6,6,-1,0,147,148,5,1,
-        0,0,148,161,3,12,6,10,149,150,5,7,0,0,150,161,3,12,6,9,151,152,5,
-        8,0,0,152,161,3,12,6,8,153,154,5,9,0,0,154,161,3,12,6,7,155,161,
-        3,10,5,0,156,157,5,13,0,0,157,158,3,12,6,0,158,159,5,14,0,0,159,
-        161,1,0,0,0,160,146,1,0,0,0,160,149,1,0,0,0,160,151,1,0,0,0,160,
-        153,1,0,0,0,160,155,1,0,0,0,160,156,1,0,0,0,161,176,1,0,0,0,162,
-        163,10,6,0,0,163,164,5,10,0,0,164,175,3,12,6,7,165,166,10,5,0,0,
-        166,167,5,2,0,0,167,175,3,12,6,6,168,169,10,4,0,0,169,170,5,3,0,
-        0,170,175,3,12,6,5,171,172,10,3,0,0,172,173,5,4,0,0,173,175,3,12,
-        6,3,174,162,1,0,0,0,174,165,1,0,0,0,174,168,1,0,0,0,174,171,1,0,
-        0,0,175,178,1,0,0,0,176,174,1,0,0,0,176,177,1,0,0,0,177,13,1,0,0,
-        0,178,176,1,0,0,0,12,39,53,55,100,111,113,130,141,143,160,174,176
+        1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,1,4,3,4,103,8,4,1,4,1,4,
+        1,4,1,4,1,4,1,4,1,4,1,4,1,4,5,4,114,8,4,10,4,12,4,117,9,4,1,5,1,
+        5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,3,5,133,8,5,1,
+        5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,1,5,5,5,144,8,5,10,5,12,5,147,9,5,
+        1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,1,6,5,6,
+        164,8,6,10,6,12,6,167,9,6,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,
+        7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,3,7,188,8,7,1,7,0,4,6,8,10,
+        12,8,0,2,4,6,8,10,12,14,0,0,229,0,16,1,0,0,0,2,19,1,0,0,0,4,22,1,
+        0,0,0,6,41,1,0,0,0,8,102,1,0,0,0,10,132,1,0,0,0,12,148,1,0,0,0,14,
+        187,1,0,0,0,16,17,3,6,3,0,17,18,5,0,0,1,18,1,1,0,0,0,19,20,3,8,4,
+        0,20,21,5,0,0,1,21,3,1,0,0,0,22,23,3,10,5,0,23,24,5,0,0,1,24,5,1,
+        0,0,0,25,26,6,3,-1,0,26,27,5,1,0,0,27,42,3,6,3,12,28,29,5,7,0,0,
+        29,42,3,6,3,11,30,31,5,8,0,0,31,42,3,6,3,10,32,33,5,9,0,0,33,42,
+        3,6,3,9,34,42,5,5,0,0,35,42,5,6,0,0,36,42,5,15,0,0,37,38,5,13,0,
+        0,38,39,3,6,3,0,39,40,5,14,0,0,40,42,1,0,0,0,41,25,1,0,0,0,41,28,
+        1,0,0,0,41,30,1,0,0,0,41,32,1,0,0,0,41,34,1,0,0,0,41,35,1,0,0,0,
+        41,36,1,0,0,0,41,37,1,0,0,0,42,57,1,0,0,0,43,44,10,8,0,0,44,45,5,
+        10,0,0,45,56,3,6,3,9,46,47,10,7,0,0,47,48,5,2,0,0,48,56,3,6,3,8,
+        49,50,10,6,0,0,50,51,5,3,0,0,51,56,3,6,3,7,52,53,10,5,0,0,53,54,
+        5,4,0,0,54,56,3,6,3,5,55,43,1,0,0,0,55,46,1,0,0,0,55,49,1,0,0,0,
+        55,52,1,0,0,0,56,59,1,0,0,0,57,55,1,0,0,0,57,58,1,0,0,0,58,7,1,0,
+        0,0,59,57,1,0,0,0,60,61,6,4,-1,0,61,62,5,1,0,0,62,103,3,8,4,16,63,
+        64,5,11,0,0,64,65,5,7,0,0,65,103,3,8,4,15,66,67,5,12,0,0,67,68,5,
+        7,0,0,68,103,3,8,4,14,69,70,5,11,0,0,70,71,5,8,0,0,71,103,3,8,4,
+        13,72,73,5,12,0,0,73,74,5,8,0,0,74,103,3,8,4,12,75,76,5,11,0,0,76,
+        77,5,9,0,0,77,103,3,8,4,11,78,79,5,12,0,0,79,80,5,9,0,0,80,103,3,
+        8,4,10,81,82,5,11,0,0,82,83,5,13,0,0,83,84,3,8,4,0,84,85,5,10,0,
+        0,85,86,3,8,4,0,86,87,5,14,0,0,87,103,1,0,0,0,88,89,5,12,0,0,89,
+        90,5,13,0,0,90,91,3,8,4,0,91,92,5,10,0,0,92,93,3,8,4,0,93,94,5,14,
+        0,0,94,103,1,0,0,0,95,103,5,5,0,0,96,103,5,6,0,0,97,103,5,15,0,0,
+        98,99,5,13,0,0,99,100,3,8,4,0,100,101,5,14,0,0,101,103,1,0,0,0,102,
+        60,1,0,0,0,102,63,1,0,0,0,102,66,1,0,0,0,102,69,1,0,0,0,102,72,1,
+        0,0,0,102,75,1,0,0,0,102,78,1,0,0,0,102,81,1,0,0,0,102,88,1,0,0,
+        0,102,95,1,0,0,0,102,96,1,0,0,0,102,97,1,0,0,0,102,98,1,0,0,0,103,
+        115,1,0,0,0,104,105,10,7,0,0,105,106,5,2,0,0,106,114,3,8,4,8,107,
+        108,10,6,0,0,108,109,5,3,0,0,109,114,3,8,4,7,110,111,10,5,0,0,111,
+        112,5,4,0,0,112,114,3,8,4,5,113,104,1,0,0,0,113,107,1,0,0,0,113,
+        110,1,0,0,0,114,117,1,0,0,0,115,113,1,0,0,0,115,116,1,0,0,0,116,
+        9,1,0,0,0,117,115,1,0,0,0,118,119,6,5,-1,0,119,120,5,1,0,0,120,133,
+        3,10,5,10,121,122,5,11,0,0,122,133,3,14,7,0,123,124,5,12,0,0,124,
+        133,3,14,7,0,125,133,5,5,0,0,126,133,5,6,0,0,127,133,5,15,0,0,128,
+        129,5,13,0,0,129,130,3,10,5,0,130,131,5,14,0,0,131,133,1,0,0,0,132,
+        118,1,0,0,0,132,121,1,0,0,0,132,123,1,0,0,0,132,125,1,0,0,0,132,
+        126,1,0,0,0,132,127,1,0,0,0,132,128,1,0,0,0,133,145,1,0,0,0,134,
+        135,10,7,0,0,135,136,5,2,0,0,136,144,3,10,5,8,137,138,10,6,0,0,138,
+        139,5,3,0,0,139,144,3,10,5,7,140,141,10,5,0,0,141,142,5,4,0,0,142,
+        144,3,10,5,5,143,134,1,0,0,0,143,137,1,0,0,0,143,140,1,0,0,0,144,
+        147,1,0,0,0,145,143,1,0,0,0,145,146,1,0,0,0,146,11,1,0,0,0,147,145,
+        1,0,0,0,148,149,6,6,-1,0,149,150,3,14,7,0,150,165,1,0,0,0,151,152,
+        10,5,0,0,152,153,5,10,0,0,153,164,3,12,6,6,154,155,10,4,0,0,155,
+        156,5,2,0,0,156,164,3,12,6,5,157,158,10,3,0,0,158,159,5,3,0,0,159,
+        164,3,12,6,4,160,161,10,2,0,0,161,162,5,4,0,0,162,164,3,12,6,2,163,
+        151,1,0,0,0,163,154,1,0,0,0,163,157,1,0,0,0,163,160,1,0,0,0,164,
+        167,1,0,0,0,165,163,1,0,0,0,165,166,1,0,0,0,166,13,1,0,0,0,167,165,
+        1,0,0,0,168,169,5,1,0,0,169,188,3,14,7,0,170,171,5,7,0,0,171,188,
+        3,14,7,0,172,173,5,8,0,0,173,188,3,14,7,0,174,175,5,9,0,0,175,188,
+        3,14,7,0,176,177,5,11,0,0,177,188,3,14,7,0,178,179,5,12,0,0,179,
+        188,3,14,7,0,180,188,5,5,0,0,181,188,5,6,0,0,182,188,5,15,0,0,183,
+        184,5,13,0,0,184,185,3,12,6,0,185,186,5,14,0,0,186,188,1,0,0,0,187,
+        168,1,0,0,0,187,170,1,0,0,0,187,172,1,0,0,0,187,174,1,0,0,0,187,
+        176,1,0,0,0,187,178,1,0,0,0,187,180,1,0,0,0,187,181,1,0,0,0,187,
+        182,1,0,0,0,187,183,1,0,0,0,188,15,1,0,0,0,12,41,55,57,102,113,115,
+        132,143,145,163,165,187
     ];
 
     private static __ATN: antlr.ATN;
@@ -1881,8 +1943,8 @@ export class StateForallContext extends StateExprContext {
     public FORALL(): antlr.TerminalNode {
         return this.getToken(FormulaParser.FORALL, 0)!;
     }
-    public pathExpr(): PathExprContext {
-        return this.getRuleContext(0, PathExprContext)!;
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
     }
     public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
         if (visitor.visitStateForall) {
@@ -2023,8 +2085,8 @@ export class StateExistsContext extends StateExprContext {
     public EXISTS(): antlr.TerminalNode {
         return this.getToken(FormulaParser.EXISTS, 0)!;
     }
-    public pathExpr(): PathExprContext {
-        return this.getRuleContext(0, PathExprContext)!;
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
     }
     public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
         if (visitor.visitStateExists) {
@@ -2047,80 +2109,17 @@ export class PathExprContext extends antlr.ParserRuleContext {
         super.copyFrom(ctx);
     }
 }
-export class PathParenContext extends PathExprContext {
+export class PathOperandContext extends PathExprContext {
     public constructor(ctx: PathExprContext) {
         super(ctx.parent, ctx.invokingState);
         super.copyFrom(ctx);
     }
-    public LPAREN(): antlr.TerminalNode {
-        return this.getToken(FormulaParser.LPAREN, 0)!;
-    }
-    public pathExpr(): PathExprContext {
-        return this.getRuleContext(0, PathExprContext)!;
-    }
-    public RPAREN(): antlr.TerminalNode {
-        return this.getToken(FormulaParser.RPAREN, 0)!;
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
     }
     public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
-        if (visitor.visitPathParen) {
-            return visitor.visitPathParen(this);
-        } else {
-            return visitor.visitChildren(this);
-        }
-    }
-}
-export class PathNextContext extends PathExprContext {
-    public constructor(ctx: PathExprContext) {
-        super(ctx.parent, ctx.invokingState);
-        super.copyFrom(ctx);
-    }
-    public NEXT(): antlr.TerminalNode {
-        return this.getToken(FormulaParser.NEXT, 0)!;
-    }
-    public pathExpr(): PathExprContext {
-        return this.getRuleContext(0, PathExprContext)!;
-    }
-    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
-        if (visitor.visitPathNext) {
-            return visitor.visitPathNext(this);
-        } else {
-            return visitor.visitChildren(this);
-        }
-    }
-}
-export class PathNotContext extends PathExprContext {
-    public constructor(ctx: PathExprContext) {
-        super(ctx.parent, ctx.invokingState);
-        super.copyFrom(ctx);
-    }
-    public NOT(): antlr.TerminalNode {
-        return this.getToken(FormulaParser.NOT, 0)!;
-    }
-    public pathExpr(): PathExprContext {
-        return this.getRuleContext(0, PathExprContext)!;
-    }
-    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
-        if (visitor.visitPathNot) {
-            return visitor.visitPathNot(this);
-        } else {
-            return visitor.visitChildren(this);
-        }
-    }
-}
-export class PathGloballyContext extends PathExprContext {
-    public constructor(ctx: PathExprContext) {
-        super(ctx.parent, ctx.invokingState);
-        super.copyFrom(ctx);
-    }
-    public GLOBALLY(): antlr.TerminalNode {
-        return this.getToken(FormulaParser.GLOBALLY, 0)!;
-    }
-    public pathExpr(): PathExprContext {
-        return this.getRuleContext(0, PathExprContext)!;
-    }
-    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
-        if (visitor.visitPathGlobally) {
-            return visitor.visitPathGlobally(this);
+        if (visitor.visitPathOperand) {
+            return visitor.visitPathOperand(this);
         } else {
             return visitor.visitChildren(this);
         }
@@ -2201,22 +2200,6 @@ export class PathAndContext extends PathExprContext {
         }
     }
 }
-export class PathStateContext extends PathExprContext {
-    public constructor(ctx: PathExprContext) {
-        super(ctx.parent, ctx.invokingState);
-        super.copyFrom(ctx);
-    }
-    public stateExpr(): StateExprContext {
-        return this.getRuleContext(0, StateExprContext)!;
-    }
-    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
-        if (visitor.visitPathState) {
-            return visitor.visitPathState(this);
-        } else {
-            return visitor.visitChildren(this);
-        }
-    }
-}
 export class PathImpliesContext extends PathExprContext {
     public constructor(ctx: PathExprContext) {
         super(ctx.parent, ctx.invokingState);
@@ -2242,16 +2225,194 @@ export class PathImpliesContext extends PathExprContext {
         }
     }
 }
-export class PathEventuallyContext extends PathExprContext {
-    public constructor(ctx: PathExprContext) {
+
+
+export class PathUnaryContext extends antlr.ParserRuleContext {
+    public constructor(parent: antlr.ParserRuleContext | null, invokingState: number) {
+        super(parent, invokingState);
+    }
+    public override get ruleIndex(): number {
+        return FormulaParser.RULE_pathUnary;
+    }
+    public override copyFrom(ctx: PathUnaryContext): void {
+        super.copyFrom(ctx);
+    }
+}
+export class PathParenContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public LPAREN(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.LPAREN, 0)!;
+    }
+    public pathExpr(): PathExprContext {
+        return this.getRuleContext(0, PathExprContext)!;
+    }
+    public RPAREN(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.RPAREN, 0)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathParen) {
+            return visitor.visitPathParen(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathNextContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public NEXT(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.NEXT, 0)!;
+    }
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathNext) {
+            return visitor.visitPathNext(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathPropContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public PROP(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.PROP, 0)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathProp) {
+            return visitor.visitPathProp(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathNotContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public NOT(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.NOT, 0)!;
+    }
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathNot) {
+            return visitor.visitPathNot(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathGloballyContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public GLOBALLY(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.GLOBALLY, 0)!;
+    }
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathGlobally) {
+            return visitor.visitPathGlobally(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathFalseContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public FALSE(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.FALSE, 0)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathFalse) {
+            return visitor.visitPathFalse(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathForallContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public FORALL(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.FORALL, 0)!;
+    }
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathForall) {
+            return visitor.visitPathForall(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathExistsContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public EXISTS(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.EXISTS, 0)!;
+    }
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathExists) {
+            return visitor.visitPathExists(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathTrueContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
+        super(ctx.parent, ctx.invokingState);
+        super.copyFrom(ctx);
+    }
+    public TRUE(): antlr.TerminalNode {
+        return this.getToken(FormulaParser.TRUE, 0)!;
+    }
+    public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
+        if (visitor.visitPathTrue) {
+            return visitor.visitPathTrue(this);
+        } else {
+            return visitor.visitChildren(this);
+        }
+    }
+}
+export class PathEventuallyContext extends PathUnaryContext {
+    public constructor(ctx: PathUnaryContext) {
         super(ctx.parent, ctx.invokingState);
         super.copyFrom(ctx);
     }
     public EVENTUALLY(): antlr.TerminalNode {
         return this.getToken(FormulaParser.EVENTUALLY, 0)!;
     }
-    public pathExpr(): PathExprContext {
-        return this.getRuleContext(0, PathExprContext)!;
+    public pathUnary(): PathUnaryContext {
+        return this.getRuleContext(0, PathUnaryContext)!;
     }
     public override accept<Result>(visitor: FormulaVisitor<Result>): Result | null {
         if (visitor.visitPathEventually) {

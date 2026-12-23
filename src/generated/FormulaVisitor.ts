@@ -45,16 +45,21 @@ import { StateParenContext } from "./FormulaParser.ts";
 import { StateImpliesContext } from "./FormulaParser.ts";
 import { StateNotContext } from "./FormulaParser.ts";
 import { StateExistsContext } from "./FormulaParser.ts";
-import { PathParenContext } from "./FormulaParser.ts";
-import { PathNextContext } from "./FormulaParser.ts";
-import { PathNotContext } from "./FormulaParser.ts";
-import { PathGloballyContext } from "./FormulaParser.ts";
+import { PathOperandContext } from "./FormulaParser.ts";
 import { PathUntilContext } from "./FormulaParser.ts";
 import { PathOrContext } from "./FormulaParser.ts";
 import { PathAndContext } from "./FormulaParser.ts";
-import { PathStateContext } from "./FormulaParser.ts";
 import { PathImpliesContext } from "./FormulaParser.ts";
+import { PathNotContext } from "./FormulaParser.ts";
+import { PathNextContext } from "./FormulaParser.ts";
 import { PathEventuallyContext } from "./FormulaParser.ts";
+import { PathGloballyContext } from "./FormulaParser.ts";
+import { PathForallContext } from "./FormulaParser.ts";
+import { PathExistsContext } from "./FormulaParser.ts";
+import { PathTrueContext } from "./FormulaParser.ts";
+import { PathFalseContext } from "./FormulaParser.ts";
+import { PathPropContext } from "./FormulaParser.ts";
+import { PathParenContext } from "./FormulaParser.ts";
 
 
 /**
@@ -350,33 +355,12 @@ export class FormulaVisitor<Result> extends AbstractParseTreeVisitor<Result> {
      */
     visitStateExists?: (ctx: StateExistsContext) => Result;
     /**
-     * Visit a parse tree produced by the `PathParen`
+     * Visit a parse tree produced by the `PathOperand`
      * labeled alternative in `FormulaParser.pathExpr`.
      * @param ctx the parse tree
      * @return the visitor result
      */
-    visitPathParen?: (ctx: PathParenContext) => Result;
-    /**
-     * Visit a parse tree produced by the `PathNext`
-     * labeled alternative in `FormulaParser.pathExpr`.
-     * @param ctx the parse tree
-     * @return the visitor result
-     */
-    visitPathNext?: (ctx: PathNextContext) => Result;
-    /**
-     * Visit a parse tree produced by the `PathNot`
-     * labeled alternative in `FormulaParser.pathExpr`.
-     * @param ctx the parse tree
-     * @return the visitor result
-     */
-    visitPathNot?: (ctx: PathNotContext) => Result;
-    /**
-     * Visit a parse tree produced by the `PathGlobally`
-     * labeled alternative in `FormulaParser.pathExpr`.
-     * @param ctx the parse tree
-     * @return the visitor result
-     */
-    visitPathGlobally?: (ctx: PathGloballyContext) => Result;
+    visitPathOperand?: (ctx: PathOperandContext) => Result;
     /**
      * Visit a parse tree produced by the `PathUntil`
      * labeled alternative in `FormulaParser.pathExpr`.
@@ -399,13 +383,6 @@ export class FormulaVisitor<Result> extends AbstractParseTreeVisitor<Result> {
      */
     visitPathAnd?: (ctx: PathAndContext) => Result;
     /**
-     * Visit a parse tree produced by the `PathState`
-     * labeled alternative in `FormulaParser.pathExpr`.
-     * @param ctx the parse tree
-     * @return the visitor result
-     */
-    visitPathState?: (ctx: PathStateContext) => Result;
-    /**
      * Visit a parse tree produced by the `PathImplies`
      * labeled alternative in `FormulaParser.pathExpr`.
      * @param ctx the parse tree
@@ -413,11 +390,74 @@ export class FormulaVisitor<Result> extends AbstractParseTreeVisitor<Result> {
      */
     visitPathImplies?: (ctx: PathImpliesContext) => Result;
     /**
+     * Visit a parse tree produced by the `PathNot`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathNot?: (ctx: PathNotContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathNext`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathNext?: (ctx: PathNextContext) => Result;
+    /**
      * Visit a parse tree produced by the `PathEventually`
-     * labeled alternative in `FormulaParser.pathExpr`.
+     * labeled alternative in `FormulaParser.pathUnary`.
      * @param ctx the parse tree
      * @return the visitor result
      */
     visitPathEventually?: (ctx: PathEventuallyContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathGlobally`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathGlobally?: (ctx: PathGloballyContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathForall`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathForall?: (ctx: PathForallContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathExists`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathExists?: (ctx: PathExistsContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathTrue`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathTrue?: (ctx: PathTrueContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathFalse`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathFalse?: (ctx: PathFalseContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathProp`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathProp?: (ctx: PathPropContext) => Result;
+    /**
+     * Visit a parse tree produced by the `PathParen`
+     * labeled alternative in `FormulaParser.pathUnary`.
+     * @param ctx the parse tree
+     * @return the visitor result
+     */
+    visitPathParen?: (ctx: PathParenContext) => Result;
 }
 
