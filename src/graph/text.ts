@@ -1,5 +1,7 @@
+import { isPropositionName } from "../formula";
 import type { Edge, Graph, Node, Proposition } from "../types";
 import type { GraphParseResult, GraphSyntaxError } from "./errors.ts";
+import { defaultLabel, isStateLabel } from "./label.ts";
 import { validateGraph } from "./validate.ts";
 
 const SECTION_HEADERS = ["variables", "nodes", "links", "initial"] as const;
@@ -19,7 +21,10 @@ export function graphToText(graph: Graph): string {
             const prop = node.propositions.find((p) => p.name === name);
             return String(prop?.value ?? false);
         });
-        lines.push(`${node.id} | ${values.join(", ")}`);
+        // A default label is left out, so models that never rename a state stay as short as before.
+        const head =
+            node.label === defaultLabel(node.id) ? `${node.id}` : `${node.id} ${node.label}`;
+        lines.push(`${head} | ${values.join(", ")}`);
     }
 
     lines.push("", "links:");
@@ -39,10 +44,7 @@ export function parseGraphText(input: string): GraphParseResult {
         return { success: false, errors };
     }
 
-    const variableNames = (sections.get("variables") ?? [])
-        .flatMap((entry) => entry.text.split(","))
-        .map((name) => name.trim())
-        .filter((name) => name.length > 0);
+    const variableNames = parseVariables(sections.get("variables") ?? [], errors);
 
     const nodes: Node[] = [];
     for (const entry of sections.get("nodes") ?? []) {
@@ -55,9 +57,19 @@ export function parseGraphText(input: string): GraphParseResult {
     const edges: Edge[] = [];
     for (const entry of sections.get("links") ?? []) {
         const edge = parseLinkLine(entry, edges.length, errors);
-        if (edge !== null) {
-            edges.push(edge);
+        if (edge === null) {
+            continue;
         }
+        if (edges.some((e) => e.from === edge.from && e.to === edge.to)) {
+            errors.push({
+                kind: "syntax",
+                code: "duplicate-link",
+                line: entry.line,
+                params: { found: `${edge.from} -> ${edge.to}` },
+            });
+            continue;
+        }
+        edges.push(edge);
     }
 
     const initial: number[] = [];
@@ -78,7 +90,7 @@ export function parseGraphText(input: string): GraphParseResult {
     const validationErrors = validateGraph(graph);
     return validationErrors.length === 0
         ? { success: true, graph }
-        : { success: false, errors: validationErrors };
+        : { success: false, errors: validationErrors, graph };
 }
 
 function splitIntoSections(
@@ -120,6 +132,35 @@ function isSectionHeader(value: string): value is SectionHeader {
     return (SECTION_HEADERS as readonly string[]).includes(value);
 }
 
+function parseVariables(entries: SectionLine[], errors: GraphSyntaxError[]): string[] {
+    const names: string[] = [];
+    for (const entry of entries) {
+        for (const raw of entry.text.split(",")) {
+            const name = raw.trim();
+            if (name.length === 0) {
+                continue;
+            }
+            if (!isPropositionName(name)) {
+                errors.push({
+                    kind: "syntax",
+                    code: "bad-variable-name",
+                    line: entry.line,
+                    params: { found: name },
+                });
+            } else if (names.includes(name)) {
+                errors.push({
+                    kind: "syntax",
+                    code: "duplicate-variable",
+                    line: entry.line,
+                    params: { name },
+                });
+            }
+            names.push(name);
+        }
+    }
+    return names;
+}
+
 function parseNodeLine(
     entry: SectionLine,
     variableNames: string[],
@@ -136,7 +177,19 @@ function parseNodeLine(
         return null;
     }
 
-    const id = parseInteger(parts[0].trim(), entry.line, errors);
+    // `<id>` or `<id> <label>`; whatever follows the id is the label.
+    const [rawId, ...rest] = parts[0].trim().split(/\s+/);
+    const id = parseInteger(rawId, entry.line, errors);
+    const rawLabel = rest.join(" ");
+    if (rawLabel.length > 0 && !isStateLabel(rawLabel)) {
+        errors.push({
+            kind: "syntax",
+            code: "bad-label",
+            line: entry.line,
+            params: { found: rawLabel },
+        });
+        return null;
+    }
     const rawValues = parts[1]
         .split(",")
         .map((v) => v.trim())
@@ -167,7 +220,10 @@ function parseNodeLine(
         propositions.push({ name: variableNames[i], value: raw === "true" });
     }
 
-    return id === null ? null : { id, label: `s${id}`, propositions };
+    if (id === null) {
+        return null;
+    }
+    return { id, label: rawLabel.length > 0 ? rawLabel : defaultLabel(id), propositions };
 }
 
 function parseLinkLine(

@@ -55,8 +55,65 @@
     "mode": {
       "label": "Model editor",
       "graph": "Graph",
+      "path": "Path",
       "text": "Text",
-      "graphComingSoon": "The graph editor is coming soon"
+      "graphBlocked": "Fix the errors listed under the text to switch to the graph or path view."
+    },
+    "canvas": {
+      "label": "The model as a graph: {{states}} states, {{transitions}} transitions. The Text view shows the same model as text.",
+      "fit": "Fit the graph to the view",
+      "initial": "initial",
+      "noOutgoing": "no outgoing transition",
+      "pinned": "pinned (double-click to release)"
+    },
+    "tools": {
+      "label": "Graph tools",
+      "select": "Select and move ({{key}})",
+      "state": "Add states ({{key}})",
+      "transition": "Add transitions ({{key}})",
+      "delete": "Delete ({{key}})",
+      "autoLayout": "Auto layout: arrange the states automatically",
+      "autoLayoutOn": "Auto layout is on: the states arrange themselves. Drag a state to pin it in place; double-click it to release it.",
+      "newModel": "New model",
+      "confirmNewModel": "Start a new, empty model? The current model will be lost.",
+      "emptyHint": "The model is empty. Choose Add states ({{key}}) and click here to add a state."
+    },
+    "panel": {
+      "label": "Model details",
+      "variables": "Variables",
+      "noVariables": "No variables yet.",
+      "renameVariable": "Rename variable {{name}}",
+      "removeVariable": "Remove variable {{name}}",
+      "newVariable": "New variable",
+      "addVariable": "Add variable",
+      "nothingSelected": "Select a state or transition to edit it.",
+      "state": "State",
+      "stateLabel": "Name",
+      "stateNameField": "State name",
+      "initial": "Initial state",
+      "trueHere": "True in this state",
+      "deleteState": "Delete state",
+      "transition": "Transition",
+      "deleteTransition": "Delete transition",
+      "nameError": {
+        "invalidVariable": "Start with a lowercase or Greek letter; then lowercase letters, digits, _ or Greek letters.",
+        "takenVariable": "There already is a variable {{name}}.",
+        "invalidLabel": "One word: a letter, then letters, digits or _.",
+        "takenLabel": "Another state is already named {{name}}."
+      }
+    },
+    "path": {
+      "label": "One path through the model, from an initial state",
+      "startIn": "Start in",
+      "next": "Next state after {{state}}:",
+      "closesLoop": "Goes back to a state already on the path: the path repeats from there forever.",
+      "lasso": "From {{last}} the path goes back to {{target}}, and the part from {{target}} on repeats forever.",
+      "stays": "{{state}} has a transition to itself, so the path stays in {{state}} forever.",
+      "deadEnd": "{{state}} has no outgoing transition, so no path goes on from here. Add one in the Graph view.",
+      "goBack": "{{state}}: take a different way from here",
+      "goBackHint": "Click a state on the path to take a different way from there.",
+      "noStates": "The model has no states yet. Draw some in the Graph view.",
+      "noInitial": "The model has no initial state. Mark one in the Graph view to follow its paths."
     },
     "status": {
       "valid": "Valid model: {{states}} states, {{transitions}} transitions"
@@ -64,7 +121,10 @@
     "line": "Line {{line}}",
     "issue": {
       "missingSection": "'{{found}}' is outside any section. Start a section with variables:, nodes:, links: or initial:.",
-      "badNodeLine": "A state is written as 'id | values', for example '0 | true, false'. Found '{{found}}'.",
+      "badNodeLine": "A state is written as 'id | values' or 'id name | values', for example '0 | true, false' or '0 start | true, false'. Found '{{found}}'.",
+      "badLabel": "'{{found}}' is not a valid state name. A state name is one word: a letter, then letters, digits or _.",
+      "badVariableName": "'{{found}}' is not a valid variable name. A variable name starts with a lowercase or Greek letter, followed by lowercase letters, digits, _ or Greek letters, so formulas can use it.",
+      "duplicateVariable": "Variable {{name}} is declared more than once.",
       "valueCount": "Each state needs one value per variable ({{expected}}), but this one has {{found}}.",
       "notBoolean": "Values must be true or false, found '{{found}}'.",
       "badLink": "A transition is written as 'from -> to', for example '0 -> 1'. Found '{{found}}'.",
@@ -72,11 +132,17 @@
       "invalidJson": "The file is not valid JSON.",
       "notGraphShape": "The JSON does not describe a model.",
       "noNodes": "The model has no states. Add them under nodes:.",
-      "duplicateNodeId": "State {{state}} is defined more than once.",
+      "noNodesGraph": "The model has no states. Choose Add states (S) and click on the canvas.",
+      "duplicateNodeId": "State number {{id}} is defined more than once.",
+      "invalidLabel": "'{{label}}' is not a valid state name. A state name is one word: a letter, then letters, digits or _.",
+      "duplicateLabel": "More than one state is named {{state}}. Every state needs its own name.",
+      "invalidVariableName": "'{{name}}' is not a valid variable name. A variable name starts with a lowercase or Greek letter, followed by lowercase letters, digits, _ or Greek letters, so formulas can use it.",
       "duplicateEdgeId": "Transition number {{id}} is used more than once.",
-      "unknownEdgeEndpoint": "A transition uses state {{state}}, which is not defined under nodes:.",
-      "unknownInitialState": "Initial state {{state}} is not defined under nodes:.",
+      "duplicateEdge": "The transition {{found}} is listed more than once.",
+      "unknownEdgeEndpoint": "A transition uses state number {{id}}, which is not defined under nodes:.",
+      "unknownInitialState": "Initial state number {{id}} is not defined under nodes:.",
       "noInitialStates": "The model has no initial state. List at least one under initial:.",
+      "noInitialStatesGraph": "The model has no initial state. Select a state and tick Initial state.",
       "duplicatePropositionName": "State {{state}} sets variable {{name}} more than once.",
       "inconsistentPropositions": "State {{state}} has the variables {{actual}}, but the model declares {{expected}}.",
       "notTotal": "State {{state}} has no outgoing transition. Every state needs at least one, for example a loop to itself."

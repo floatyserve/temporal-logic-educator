@@ -23,8 +23,8 @@ import type { Formula, Graph, Labelling, Node } from "../types";
 
 /**
  * The prefix of fresh proposition names. The formula grammar does not allow "#" in a proposition,
- * so no formula can refer to a fresh name. The model text format does allow it, so model variables
- * with this prefix are dropped from the copy the LTL checker sees (see `withFreshPropositions`).
+ * so no formula can refer to a fresh name, and `validateGraph` rejects such model variables.
+ * A graph that skipped validation could still have one, so `withFreshPropositions` drops them.
  */
 const FRESH_PREFIX = "#";
 

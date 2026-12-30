@@ -23,7 +23,7 @@ export function parseGraphJson(input: string): GraphParseResult {
     }
 
     const errors = validateGraph(graph);
-    return errors.length === 0 ? { success: true, graph } : { success: false, errors };
+    return errors.length === 0 ? { success: true, graph } : { success: false, errors, graph };
 }
 
 function toGraph(data: unknown): Graph | null {

@@ -1,17 +1,8 @@
 import { Check, CircleCheck, CircleX, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { CheckResult } from "../../app/check.ts";
+import type { ShownResult } from "../../app/check.ts";
 import { type StateResult, summarizeResult } from "../../app/resultSummary.ts";
-import { LOGICS, type LogicId } from "../../logics.ts";
-import type { Graph } from "../../types";
-
-/** A result together with everything it was computed from. */
-export interface ShownResult {
-    graph: Graph;
-    logic: LogicId;
-    text: string;
-    outcome: CheckResult;
-}
+import { LOGICS } from "../../logics.ts";
 
 /**
  * The outcome of the last Check: the verdict M ⊨ φ, which initial states decide it, and,

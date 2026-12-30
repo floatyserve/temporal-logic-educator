@@ -41,6 +41,7 @@ describe("graphToJson / parseGraphJson", () => {
         expect(result).toEqual({
             success: false,
             errors: [{ kind: "unknown-initial-state", referencedId: 99 }],
+            graph: broken,
         });
     });
 });

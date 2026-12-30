@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { analyzeModel } from "./analysis.ts";
+import { analyzeGraph, analyzeModel } from "./analysis.ts";
 import { TRAFFIC_LIGHT_TEXT } from "./examples";
 
 describe("analyzeModel", () => {
@@ -38,6 +38,27 @@ describe("analyzeModel", () => {
         expect(analysis).toEqual({
             status: "invalid",
             problems: [{ line: undefined, message: { key: "notTotal", params: { state: "s3" } } }],
+        });
+    });
+});
+
+describe("analyzeGraph", () => {
+    it("returns the graph itself when it is a valid model", () => {
+        const text = analyzeModel(TRAFFIC_LIGHT_TEXT);
+        if (text.status !== "valid") {
+            throw new Error("example is invalid");
+        }
+        expect(analyzeGraph(text.graph)).toEqual({ status: "valid", graph: text.graph });
+        expect((analyzeGraph(text.graph) as { graph: unknown }).graph).toBe(text.graph);
+    });
+
+    it("lists validation problems without a line, worded for the graph view", () => {
+        expect(analyzeGraph({ nodes: [], edges: [], initial: [] })).toEqual({
+            status: "invalid",
+            problems: [
+                { line: undefined, message: { key: "noNodesGraph" } },
+                { line: undefined, message: { key: "noInitialStatesGraph" } },
+            ],
         });
     });
 });

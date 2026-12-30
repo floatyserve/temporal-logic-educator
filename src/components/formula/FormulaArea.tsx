@@ -1,7 +1,7 @@
 import type { TOptions } from "i18next";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { runCheck } from "../../app/check.ts";
+import { runCheck, type ShownResult } from "../../app/check.ts";
 import { analyzeFormula } from "../../app/formula/analysis.ts";
 import { ERROR_MESSAGE_DELAY_MS } from "../../app/timing.ts";
 import { useSettledValue } from "../../hooks/useSettledValue.ts";
@@ -9,18 +9,24 @@ import { LOGICS, type LogicId } from "../../logics.ts";
 import type { Graph } from "../../types";
 import { FormulaBar } from "./FormulaBar.tsx";
 import { FormulaStatus } from "./FormulaStatus.tsx";
-import { ResultPanel, type ShownResult } from "./ResultPanel.tsx";
+import { ResultPanel } from "./ResultPanel.tsx";
 
 interface FormulaAreaProps {
     /** The model to check against, or `null` while it has problems. */
     graph: Graph | null;
+    /**
+     * The last result, held by the app so the graph can show it too; `null` when there is none
+     * or the model changed since. This component clears it when the logic or the formula changes.
+     */
+    result: ShownResult | null;
+    onResult: (result: ShownResult | null) => void;
 }
 
 /**
  * The formula side of the screen. Holds the logic and the text, parses on every change
  * (strict mode: only the selected logic's grammar rule is used), and shows the result of Check.
  */
-export function FormulaArea({ graph }: FormulaAreaProps) {
+export function FormulaArea({ graph, result, onResult }: FormulaAreaProps) {
     const { t } = useTranslation();
     const { t: tError } = useTranslation(undefined, { keyPrefix: "formula.error" });
     const [logic, setLogic] = useState<LogicId>("ltl");
@@ -50,13 +56,16 @@ export function FormulaArea({ graph }: FormulaAreaProps) {
     const [submittedText, setSubmittedText] = useState<string | null>(null);
     const showErrorMessage = textSettled || submittedText === text;
 
-    // A result is shown only while the model, logic and text it was computed from are still
-    // the current ones, so it disappears on any change without having to be cleared.
-    const [result, setResult] = useState<ShownResult | null>(null);
-    const currentResult =
-        result !== null && result.graph === graph && result.logic === logic && result.text === text
-            ? result
-            : null;
+    // A result belongs to the logic and formula it was computed from, so changing either clears
+    // it; the app hides it when the model changes.
+    const changeLogic = (next: LogicId) => {
+        setLogic(next);
+        onResult(null);
+    };
+    const changeText = (next: string) => {
+        setText(next);
+        onResult(null);
+    };
 
     const check = () => {
         setSubmittedText(text);
@@ -65,7 +74,7 @@ export function FormulaArea({ graph }: FormulaAreaProps) {
         }
         const outcome = runCheck(logic, graph, analysis.formula);
         if (outcome !== null) {
-            setResult({ graph, logic, text, outcome });
+            onResult({ graph, logic, text, outcome });
         }
     };
 
@@ -80,9 +89,9 @@ export function FormulaArea({ graph }: FormulaAreaProps) {
                 </h2>
                 <FormulaBar
                     logic={logic}
-                    onLogicChange={setLogic}
+                    onLogicChange={changeLogic}
                     text={text}
-                    onTextChange={setText}
+                    onTextChange={changeText}
                     problem={problem}
                     canCheck={canCheck}
                     onCheck={check}
@@ -94,7 +103,7 @@ export function FormulaArea({ graph }: FormulaAreaProps) {
                     errorMessage={showErrorMessage ? (problem?.message ?? null) : null}
                 />
             </section>
-            <ResultPanel result={currentResult} />
+            <ResultPanel result={result} />
         </div>
     );
 }

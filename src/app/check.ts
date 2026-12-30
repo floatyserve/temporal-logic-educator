@@ -1,6 +1,14 @@
 import { LOGICS, type LogicId } from "../logics.ts";
 import type { Formula, Graph, Node } from "../types";
 
+/** A result together with everything it was computed from. */
+export interface ShownResult {
+    graph: Graph;
+    logic: LogicId;
+    text: string;
+    outcome: CheckResult;
+}
+
 export interface CheckResult {
     /** States in which the formula holds. */
     satisfying: ReadonlySet<Node["id"]>;

@@ -70,8 +70,9 @@ describe("labelStates on a CTL* property of the microwave oven", () => {
     });
 
     it("is not confused by a model variable named like a fresh proposition", () => {
-        // The model text format accepts "#0" as a variable name; the checker names its first
-        // fresh proposition "#0" too. s1 satisfies p ∧ q, so E F (p ∧ q) holds in both states.
+        // validateGraph rejects "#0" as a variable name, but the checker also takes unvalidated
+        // graphs, and names its first fresh proposition "#0" too. s1 satisfies p ∧ q, so
+        // E F (p ∧ q) holds in both states.
         const graph: Graph = {
             nodes: [
                 node(0, { "#0": true, p: false, q: false }),
